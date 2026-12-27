@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới Online — Đặng Bảo Ngọc & Phan Thị Quỳnh Nhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olive: #4f5734;
+      --olive-dark: #3a4124;
+      --olive-mid: #5b643d;
+      --cream: #f7f6f2;
+      --paper: #ffffff;
+      --ink: #2a2e21;
+      --muted: #656b58;
+      --gold: #c9ab63;
+      --seal-red: #b83232;
+      --line: rgba(79, 87, 52, 0.2);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: #e7e5de;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Khung cuộn dọc kiểu mobile/landing như trong video */
+    .phone-frame {
+      width: 100%;
+      max-width: 480px;
+      background: var(--cream);
+      min-height: 100vh;
+      box-shadow: 0 24px 80px rgba(24, 28, 15, 0.25);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Phong bì mở thiệp (xanh rêu + sáp vàng) */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at top, #5d673f 0%, var(--olive-dark) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .envelope-card {
+      width: min(410px, 92vw);
+      background: var(--olive);
+      border-radius: 16px;
+      padding: 20px;
+      color: var(--cream);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.38);
+      border: 1px solid rgba(255,255,255,0.18);
+      cursor: pointer;
+      position: relative;
+    }
+    .envelope-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #3d4428 url('TSON6700.jpg') center 20%/cover no-repeat;
+      position: relative;
+    }
+    .wax-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e7cb83, var(--gold) 65%, #967736);
+      color: #35290e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Alex Brush', cursive;
+      font-size: 30px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      border: 2px solid rgba(255,248,224,0.65);
+    }
+    .envelope-cta {
+      margin-top: 16px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Nút nhạc nổi */
+    .music-fab {
+      position: fixed;
+      right: max(16px, calc(50% - 224px));
+      bottom: 18px;
+      z-index: 200;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: var(--olive);
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+
+    /* Khối 1: Hero ảnh studio */
+    .hero-top {
+      position: relative;
+      height: 540px;
+      background: var(--olive-dark) url('TSON6700.jpg') center 18%/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 22px;
+      color: #fff;
+    }
+    .hero-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(30,35,19,0.12), rgba(30,35,19,0.72));
+    }
+    .hero-top-content { position: relative; z-index: 2; text-align: center; }
+    .script-title { font-family: 'Alex Brush', cursive; font-size: 54px; line-height: 1.05; }
+    .meta-caps {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /* Khối 2: Đếm ngược 4 ô xanh rêu đậm */
+    .band-olive {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 34px 20px;
+    }
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .cd-cell {
+      background: var(--olive-dark);
+      border-radius: 10px;
+      padding: 14px 6px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .cd-val { font-size: 32px; font-weight: 700; line-height: 1.1; }
+    .cd-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    /* Khối 3: Banner JUST MARRIED trên ảnh đồi thông */
+    .just-married-banner {
+      position: relative;
+      height: 300px;
+      background: #2f3520 url('TSON5572.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    .just-married-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(25, 29, 17, 0.36);
+    }
+    .just-married-banner span {
+      position: relative;
+      z-index: 2;
+      font-family: 'Alex Brush', cursive;
+      font-size: 64px;
+      text-shadow: 0 6px 22px rgba(0,0,0,0.45);
+    }
+
+    /* Khối 4: Nhà Trai / Nhà Gái + Tiệc chung vui */
+    .section-cream { padding: 36px 20px; background: var(--cream); }
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .fam-heading {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 6px;
+    }
+    .fam-addr { font-size: 15px; color: var(--muted); margin-top: 4px; }
+
+    .invite-box { text-align: center; padding-top: 24px; }
+    .couple-big { font-family: 'Alex Brush', cursive; font-size: 48px; color: var(--olive); line-height: 1.1; }
+    .venue-card {
+      margin-top: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .btn-map {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--olive);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Khối 5: OUR LOVE - dải 3 ảnh ngang */
+    .our-love-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .our-love-strip img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Khối 6: Lịch tháng 1/2027 nền xanh rêu */
+    .cal-panel {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 34px 22px;
+    }
+    .cal-head { text-align: center; font-size: 26px; margin-bottom: 14px; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+    }
+    .cal-dow { opacity: 0.72; font-size: 11px; padding-bottom: 6px; }
+    .cal-day { padding: 8px 0; border-radius: 50%; }
+    .cal-day.lunar { border: 1.5px solid var(--gold); color: #f6e3a8; font-weight: 600; }
+    .cal-day.wedding { background: var(--seal-red); color: #fff; font-weight: 700; }
+
+    /* Khối 7: Album lưới 2 cột */
+    .album-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 24px 16px;
+    }
+    .album-2col img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Khối 8: Form RSVP kiểu radio + dropdown như video */
+    .rsvp-wrap { padding: 34px 20px; background: var(--cream); }
+    .rsvp-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+    .radio-group { display: grid; gap: 10px; margin: 12px 0 14px; }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: var(--olive);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    #rsvp-msg {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      color: var(--olive);
+    }
+
+    /* Khối 9: Footer Thank you */
+    .footer-thankyou {
+      position: relative;
+      height: 340px;
+      background: var(--olive-dark) url('TSON6340.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    .footer-thankyou::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 39, 20, 0.56);
+    }
+    .footer-thankyou > div { position: relative; z-index: 2; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #lightbox.active { display: flex; }
+    #lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 10px; }
+
+    /* Trình phát YouTube ẩn/nhỏ gọn khi bấm nút nhạc */
+    #yt-player-wrap {
+      position: fixed;
+      left: 16px;
+      bottom: 18px;
+      z-index: 210;
+      width: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+      display: none;
+      background: #14170d;
+    }
+    #yt-player-wrap.show { display: block; }
+    #yt-player-wrap iframe { width: 100%; height: 124px; border: 0; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Phong bì mở thiệp -->
+  <div id="envelope-overlay">
+    <div class="envelope-card" onclick="openCard()">
+      <div class="envelope-photo">
+        <div class="wax-badge">N&amp;N</div>
+      </div>
+      <div class="envelope-cta">Chạm để mở thiệp • Bảo Ngọc &amp; Quỳnh Nhi</div>
+    </div>
+  </div>
+
+  <!-- Nhạc nền YouTube (9DMI3j2Aptg) -->
+  <div id="yt-player-wrap">
+    <iframe
+      id="yt-frame"
+      src=""
+      allow="autoplay; encrypted-media"
+      referrerpolicy="strict-origin-when-cross-origin"
+      title="Nhạc nền thiệp cưới"></iframe>
+  </div>
+  <button class="music-fab" id="music-fab" onclick="toggleYouTubeMusic()" title="Bật/Tắt nhạc nền YouTube">♪</button>
+
+  <div class="phone-frame">
+    <!-- Hero -->
+    <header class="hero-top">
+      <div class="hero-top-content">
+        <div class="meta-caps">Trân trọng báo tin lễ tân hôn</div>
+        <h1 class="script-title">Bảo Ngọc &amp; Quỳnh Nhi</h1>
+        <div class="meta-caps" style="margin-top:6px;">18 . 01 . 2027 • 11 THÁNG 12 BÍNH NGỌ</div>
+      </div>
+    </header>
+
+    <!-- Đếm ngược -->
+    <section class="band-olive">
+      <div class="meta-caps" style="text-align:center;margin-bottom:14px;">Đếm ngược ngày chung vui</div>
+      <div class="cd-row">
+        <div class="cd-cell"><div class="cd-val" id="cd-d">00</div><div class="cd-lbl">Ngày</div></div>
+        <div class="cd-cell"><div class="cd-val" id="cd-h">00</div><div class="cd-lbl">Giờ</div></div>
+        <div class="cd-cell"><div class="cd-val" id="cd-m">00</div><div class="cd-lbl">Phút</div></div>
+        <div class="cd-cell"><div class="cd-val" id="cd-s">00</div><div class="cd-lbl">Giây</div></div>
+      </div>
+    </section>
+
+    <!-- Banner Just Married -->
+    <section class="just-married-banner">
+      <span>Just Married</span>
+    </section>
+
+    <!-- Hai họ & Tiệc chung vui (Sảnh Camellia) -->
+    <section class="section-cream">
+      <div class="families-grid">
+        <div>
+          <div class="fam-heading">Nhà Trai</div>
+          <div><strong>Ông:</strong> Đặng Bảo Chung</div>
+          <div><strong>Bà:</strong> Nguyễn Thị Xuân</div>
+          <div class="fam-addr">59 Nguyễn Thái Bình, P. Lâm Viên, Đà Lạt, Tỉnh Lâm Đồng</div>
+        </div>
+        <div>
+          <div class="fam-heading">Nhà Gái</div>
+          <div><strong>Ông:</strong> Phan Hữu Tý</div>
+          <div><strong>Bà:</strong> Nguyễn Thị Nhật Tân</div>
+          <div class="fam-addr">Xóm 1, Thôn La Vân Thượng, Xã Quảng Điền, TP. Huế</div>
+        </div>
+      </div>
+
+      <div class="invite-box">
+        <div class="meta-caps" style="color:var(--muted);">Quý Nam</div>
+        <div class="couple-big">Đặng Bảo Ngọc</div>
+        <div style="font-style:italic;color:var(--muted);">and</div>
+        <div class="couple-big">Phan Thị Quỳnh Nhi</div>
+        <div class="meta-caps" style="color:var(--muted);margin-top:4px;">Quý Nữ</div>
+
+        <div class="venue-card">
+          <div class="fam-heading">Lễ Tân Hôn Tại Tư Gia</div>
+          <div style="font-size:19px;font-weight:600;margin-bottom:12px;">06:00 • Thứ Hai, 18/01/2027 (11/12 Bính Ngọ)</div>
+
+          <div class="fam-heading">Tiệc Chung Vui</div>
+          <div style="font-size:20px;font-weight:600;color:var(--olive);">11:30 • Nhà hàng Thung Lũng Cá (Sảnh Camellia)</div>
+          <div class="fam-addr">25/10 Phan Chu Trinh, Phường 9, TP. Đà Lạt, Tỉnh Lâm Đồng</div>
+          <a class="btn-map" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=25%2F10+Phan+Chu+Trinh%2C+Ph%C6%B0%E1%BB%9Dng+9%2C+%C4%90%C3%A0+L%E1%BA%A1t%2C+L%C3%A2m+%C4%90%E1%BB%93ng">
+            Mở Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- Dải 3 ảnh ngang kiểu OUR LOVE -->
+      <div style="margin-top:34px;">
+        <div class="script-title" style="text-align:center;color:var(--olive);font-size:44px;">Our Love</div>
+        <div class="our-love-strip">
+          <img src="TSON6819-Recovered.jpg" alt="Studio 1" onclick="zoomImg(this.src)" />
+          <img src="TSON7284.jpg" alt="Studio 2" onclick="zoomImg(this.src)" />
+          <img src="TSON6737.jpg" alt="Studio 3" onclick="zoomImg(this.src)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Lịch tháng 1/2027 -->
+    <section class="cal-panel">
+      <div class="meta-caps" style="text-align:center;opacity:0.85;">Save The Date</div>
+      <div class="cal-head">Tháng 1 / 2027</div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div style="text-align:center;font-family:'Montserrat',sans-serif;font-size:11px;margin-top:12px;opacity:0.9;">
+        ○ 11: Mốc lịch tham chiếu (11/12 Bính Ngọ) &nbsp;|&nbsp; ● 18: Ngày cưới (18/01/2027)
+      </div>
+    </section>
+
+    <!-- Album lưới 2 cột -->
+    <section class="album-2col">
+      <img src="TSON5797.jpg" alt="Ảnh 1" onclick="zoomImg(this.src)" />
+      <img src="TSON6135AP.jpg" alt="Ảnh 2" onclick="zoomImg(this.src)" />
+      <img src="TSON6063.jpg" alt="Ảnh 3" onclick="zoomImg(this.src)" />
+      <img src="TSON6135.jpg" alt="Ảnh 4" onclick="zoomImg(this.src)" />
+      <img src="TSON5572.jpg" alt="Ảnh 5" onclick="zoomImg(this.src)" />
+      <img src="TSON6700.jpg" alt="Ảnh 6" onclick="zoomImg(this.src)" />
+    </section>
+
+    <!-- Form RSVP (Radio + Dropdown) -->
+    <section class="rsvp-wrap">
+      <div class="rsvp-card">
+        <div class="script-title" style="text-align:center;color:var(--olive);font-size:42px;">Xác Nhận Tham Dự</div>
+        <form id="rsvp-form" onsubmit="handleRSVP(event)">
+          <input type="text" id="r-name" placeholder="Họ và tên quý khách *" required />
+          <input type="tel" id="r-phone" placeholder="Số điện thoại (tuỳ chọn)" />
+
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="attend" value="Có, tôi sẽ tham dự" checked style="width:auto;margin:0;" />
+              <span>Có, tôi sẽ tham dự tiệc (Sảnh Camellia)</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="attend" value="Tôi bận, rất tiếc không thể tham dự" style="width:auto;margin:0;" />
+              <span>Tôi bận, rất tiếc không thể tham dự</span>
+            </label>
+          </div>
+
+          <select id="r-guests">
+            <option value="1">1 khách</option>
+            <option value="2">2 khách</option>
+            <option value="3">3 khách</option>
+            <option value="4">4 khách</option>
+          </select>
+
+          <textarea id="r-note" rows="3" placeholder="Lời chúc gửi đến Bảo Ngọc & Quỳnh Nhi..."></textarea>
+          <button type="submit" class="btn-submit">Gửi xác nhận</button>
+          <div id="rsvp-msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-thankyou">
+      <div>
+        <div class="script-title" style="font-size:66px;">Thank You</div>
+        <div class="meta-caps">Hẹn gặp lại tại Sảnh Camellia • 18.01.2027</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="this.classList.remove('active')">
+    <img id="lb-img" src="" alt="Phóng to ảnh" />
+  </div>
+
+  <script>
+    const YT_VIDEO_ID = '9DMI3j2Aptg';
+    const YT_START_SEC = 65; // Đoạn điệp khúc/cao trào piano (~1:05)
+    const YT_END_SEC = 158;  // Dừng/lặp gọn trong đoạn hay nhất (~2:38)
+    const GOOGLE_SCRIPT_URL = ''; // Dán URL Google Apps Script Web App nếu muốn lưu Google Sheet
+
+    function buildYTUrl() {
+      return `https://www.youtube.com/embed/${YT_VIDEO_ID}?start=${YT_START_SEC}&end=${YT_END_SEC}&autoplay=1&loop=1&playlist=${YT_VIDEO_ID}`;
+    }
+
+    function openCard() {
+      document.getElementById('envelope-overlay').classList.add('opened');
+      const wrap = document.getElementById('yt-player-wrap');
+      const frame = document.getElementById('yt-frame');
+      frame.src = buildYTUrl();
+      wrap.classList.add('show');
+    }
+
+    function toggleYouTubeMusic() {
+      const wrap = document.getElementById('yt-player-wrap');
+      const frame = document.getElementById('yt-frame');
+      if (!frame.src) {
+        frame.src = buildYTUrl();
+        wrap.classList.add('show');
+      } else {
+        wrap.classList.toggle('show');
+      }
+    }
+
+    // Countdown 18/01/2027 11:30 (+07:00)
+    const target = new Date('2027-01-18T11:30:00+07:00').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Lịch tháng 1/2027
+    (function buildCal() {
+      const grid = document.getElementById('cal-grid');
+      ['T2','T3','T4','T5','T6','T7','CN'].forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-dow';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+      for (let i = 0; i < 4; i++) grid.appendChild(document.createElement('div'));
+      for (let day = 1; day <= 31; day++) {
+        const el = document.createElement('div');
+        el.className = 'cal-day';
+        if (day === 11) el.classList.add('lunar');
+        if (day === 18) el.classList.add('wedding');
+        el.textContent = day;
+        grid.appendChild(el);
+      }
+    })();
+
+    function zoomImg(src) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    async function handleRSVP(e) {
+      e.preventDefault();
+      const attend = document.querySelector('input[name="attend"]:checked').value;
+      const payload = {
+        name: document.getElementById('r-name').value.trim(),
+        phone: document.getElementById('r-phone').value.trim(),
+        attend,
+        guests: document.getElementById('r-guests').value,
+        note: document.getElementById('r-note').value.trim(),
+        time: new Date().toISOString()
+      };
+      const list = JSON.parse(localStorage.getItem('wedding_rsvp_2027') || '[]');
+      list.push(payload);
+      localStorage.setItem('wedding_rsvp_2027', JSON.stringify(list));
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {}
+      }
+      document.getElementById('rsvp-msg').textContent = `Cảm ơn ${payload.name}, đã ghi nhận xác nhận.`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
