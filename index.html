@@ -212,15 +212,62 @@
       width: 195px;
     }
 
+    /* ===== HOA DẢI PHÂN CÁCH PHÍA TRÊN CHỮ OUR LOVE ===== */
     .floral-divider {
       display: block;
-      width: 210px;
-      max-width: 72%;
+      width: 290px;
+      max-width: 82%;
       height: auto;
-      margin: 0 auto 6px;
+      margin: 0 auto 2px;
       object-fit: contain;
       pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(34, 39, 20, 0.12));
+      filter: drop-shadow(0 6px 12px rgba(34, 39, 20, 0.14));
+    }
+
+    /* ===== HOA TRANG TRÍ BÊN TRONG THIỆP ===== */
+    .section-cream,
+    .timeline-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inner-floral {
+      position: absolute;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 6px 14px rgba(34, 39, 20, 0.13));
+      opacity: 0.94;
+    }
+
+    /* 1. Hoa góc trên phải khu vực báo tin */
+    .inner-floral-top-right {
+      top: 230px;
+      right: -26px;
+      width: 155px;
+    }
+
+    /* 2. Hoa góc dưới trái khung địa điểm tiệc */
+    .inner-floral-venue-left {
+      bottom: -20px;
+      left: -24px;
+      width: 150px;
+    }
+
+    /* 3. Hoa góc dưới phải phần Lịch trình */
+    .inner-floral-timeline {
+      bottom: -14px;
+      right: -22px;
+      width: 160px;
+    }
+
+    /* Đảm bảo chữ và khung nằm nổi lên trên hoa */
+    .invite-box,
+    .venue-card,
+    .timeline-list {
+      position: relative;
+      z-index: 2;
     }
 
     .corner-monogram {
@@ -778,6 +825,9 @@
       </div>
 
       <div class="invite-box">
+        <!-- Hoa góc trên phải phần báo tin -->
+        <img src="hoa-tren-phai.png" alt="" class="inner-floral inner-floral-top-right reveal from-right" loading="lazy" />
+
         <div class="announcement-heading reveal">
           TRÂN TRỌNG BÁO TIN LỄ TÂN HÔN<br/>
           CỦA CON CHÚNG TÔI
@@ -789,6 +839,9 @@
         <div class="meta-caps reveal delay-2" style="color:var(--muted);margin-top:4px;">Quý Nữ</div>
 
         <div class="venue-card reveal zoom-in">
+          <!-- Hoa góc dưới trái thẻ địa điểm -->
+          <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-venue-left" loading="lazy" />
+
           <div class="fam-heading">Lễ Tân Hôn Tại Tư Gia</div>
           <div style="font-size:19px;font-weight:600;margin-bottom:12px;">06:00 • Thứ Hai, 18/01/2027 (11/12 Bính Ngọ)</div>
 
@@ -855,6 +908,9 @@
           <div class="timeline-desc">25/10 Phan Chu Trinh, P. Lâm Viên - Đà Lạt, Tỉnh Lâm Đồng</div>
         </div>
       </div>
+
+      <!-- Hoa trang trí góc dưới phải Lịch trình -->
+      <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-timeline reveal from-right" loading="lazy" style="transform: scaleX(-1);" />
     </section>
 
     <footer class="footer-thankyou">
