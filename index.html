@@ -766,7 +766,7 @@
 
   <!-- Gắn sẵn src để trình duyệt tải nhạc ngay lập tức khi mở link -->
   <audio id="bg-music"
-         src="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).mp3"
+         src="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).m4a"
          loop
          preload="auto"
          autoplay
@@ -1132,7 +1132,7 @@
       document.getElementById('lightbox').classList.add('active');
     }
 
-    // Chỉ hiện ra 1 lần khi cuộn tới, không ẩn lại để tránh giật
+    // Chờ cuộn lên hẳn trong màn hình (~22% từ dưới lên) rồi mới chạy hiệu ứng
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       if (!cardOpened) return;
@@ -1143,8 +1143,8 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -8% 0px',
-      threshold: 0.05
+      rootMargin: '0px 0px -22% 0px',
+      threshold: 0.12
     });
 
     revealEls.forEach((el) => revealObserver.observe(el));
