@@ -688,7 +688,6 @@
   </div>
 
   <div class="floating-bottom-bar">
-    <a class="pill-btn" href="#rsvp-section">✉ Lời chúc</a>
     <div style="display:flex;align-items:center;gap:6px;">
       <button class="pill-btn" id="auto-scroll-btn" onclick="toggleAutoScroll()" title="Bật/Tắt tự động cuộn">▶ Cuộn</button>
       <button class="pill-btn" id="music-fab" onclick="toggleMusic()" title="Bật/Tắt nhạc nền">♪ Nhạc</button>
@@ -790,38 +789,6 @@
       <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
       <img src="TSON5572.jpg" alt="Ảnh 5" onclick="zoomImg(this.src)" />
       <img src="TSON6737.jpg" alt="Ảnh 6" onclick="zoomImg(this.src)" />
-    </section>
-
-    <section class="rsvp-wrap" id="rsvp-section">
-      <div class="rsvp-card">
-        <div class="script-title" style="text-align:center;color:var(--olive);font-size:42px;">Xác Nhận Tham Dự</div>
-        <form id="rsvp-form" onsubmit="handleRSVP(event)">
-          <input type="text" id="r-name" placeholder="Họ và tên quý khách *" required />
-          <input type="tel" id="r-phone" placeholder="Số điện thoại (tuỳ chọn)" />
-
-          <div class="radio-group">
-            <label class="radio-item">
-              <input type="radio" name="attend" value="Có, tôi sẽ tham dự" checked style="width:auto;margin:0;" />
-              <span>Có, tôi sẽ tham dự tiệc (Sảnh Camellia)</span>
-            </label>
-            <label class="radio-item">
-              <input type="radio" name="attend" value="Tôi bận, rất tiếc không thể tham dự" style="width:auto;margin:0;" />
-              <span>Tôi bận, rất tiếc không thể tham dự</span>
-            </label>
-          </div>
-
-          <select id="r-guests">
-            <option value="1">1 khách</option>
-            <option value="2">2 khách</option>
-            <option value="3">3 khách</option>
-            <option value="4">4 khách</option>
-          </select>
-
-          <textarea id="r-note" rows="3" placeholder="Lời chúc gửi đến Bảo Ngọc & Quỳnh Nhi..."></textarea>
-          <button type="submit" class="btn-submit">Gửi xác nhận</button>
-          <div id="rsvp-msg"></div>
-        </form>
-      </div>
     </section>
 
     <footer class="footer-thankyou">
