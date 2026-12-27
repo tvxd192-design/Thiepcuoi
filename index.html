@@ -210,6 +210,17 @@
       width: 195px;
     }
 
+    .floral-divider {
+      display: block;
+      width: 210px;
+      max-width: 72%;
+      height: auto;
+      margin: 0 auto 6px;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(34, 39, 20, 0.12));
+    }
+
     .corner-monogram {
       position: fixed;
       top: 14px;
@@ -541,7 +552,7 @@
       display: block;
     }
 
-    /* ===== TIMELINE (ĐÃ GOM VÀO TRONG <style>) ===== */
+    /* ===== TIMELINE ===== */
     .timeline-wrap {
       padding: 36px 20px;
       background: var(--cream);
@@ -684,7 +695,6 @@
       <div class="env-back-flap"></div>
       <div class="env-photo-insert"></div>
 
-      <!-- Thay SVG bằng ảnh hoa PNG thật tách nền -->
       <img src="hoa-tren-phai.png" alt="Hoa góc trên phải" class="floral-top-right" />
 
       <div class="env-body">
@@ -780,6 +790,7 @@
       </div>
 
       <div style="margin-top:34px;">
+        <img src="hoa-tren-phai.png" alt="Hoa trang trí" class="floral-divider reveal zoom-in" />
         <div class="script-title reveal" style="text-align:center;color:var(--olive);font-size:44px;">Our Love</div>
         <div class="our-love-strip">
           <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
