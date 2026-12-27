@@ -1,3 +1,12 @@
+Dưới đây là file `index.html` đầy đủ nhất đã được tổng hợp toàn bộ các chỉnh sửa trước đó:
+
+1. **Ẩn thanh nút `▶ Cuộn | ♪ Nhạc | ♥`** ở bên ngoài màn hình phong bì và **chỉ hiển thị khi đã bấm mở vào bên trong thiệp** (`.floating-bottom-bar` và `.floating-bottom-bar.show`).
+2. **Đổi 2 cụm hoa SVG thành ảnh PNG tách nền** (`hoa-tren-phai.png` và `hoa-duoi-trai.png`) trên phong bì.
+3. **Chèn thêm dải `hoa-tren-phai.png`** ngay phía trên tiêu đề **Our Love** (`.floral-divider`).
+4. **Thêm hiệu ứng chuyển cảnh mượt mà** khi cuộn trang (`reveal`, `from-left`, `from-right`, `zoom-in`, `delay-1/2/3`).
+5. **Sửa lỗi** dư thẻ `</style>` (gom `.timeline-wrap` vào đúng trong `<style>`) và xóa bớt 1 thẻ `<footer class="footer-thankyou">` bị lặp ở cuối trang.
+
+```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -264,7 +273,7 @@
       color: var(--olive-dark);
     }
 
-    /* ===== FLOATING BAR ===== */
+    /* ===== FLOATING BAR (ẨN NGOÀI BÌ, HIỆN TRONG THIỆP) ===== */
     .floating-bottom-bar {
       position: fixed;
       bottom: 12px;
@@ -272,11 +281,14 @@
       transform: translateX(-50%);
       z-index: 1005;
       width: min(444px, 94vw);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       pointer-events: none;
+    }
+    .floating-bottom-bar.show {
+      display: flex;
     }
     .floating-bottom-bar > * { pointer-events: auto; }
     .pill-btn {
@@ -1070,6 +1082,7 @@
     function openCard() {
       openedAt = Date.now();
       document.getElementById('envelope-overlay').classList.add('opened');
+      document.querySelector('.floating-bottom-bar').classList.add('show');
       setScrollY(0);
       playMusic();
       setTimeout(() => {
