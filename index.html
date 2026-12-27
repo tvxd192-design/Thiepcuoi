@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Thiệp Cưới Online — Đặng Bảo Ngọc &amp; Phan Thị Quỳnh Nhi</title>
 
   <!-- ===== THẺ HIỆN THUMBNAIL KHI GỬI LINK (ZALO, FACEBOOK, MESSENGER...) ===== -->
@@ -11,8 +11,8 @@
   <meta property="og:title" content="Thiệp Cưới — Đặng Bảo Ngọc &amp; Phan Thị Quỳnh Nhi" />
   <meta property="og:description" content="Trân trọng kính mời đến dự lễ tân hôn • 18.01.2027 (11/12 Bính Ngọ) tại Đà Lạt" />
 
-  <meta property="og:image" content="https://tvxd192-design.github.io/Thiepcuoi/TSON5797.jpg" />
-  <meta property="og:image:secure_url" content="https://tvxd192-design.github.io/Thiepcuoi/TSON5797.jpg" />
+  <meta property="og:image" content="https://tvxd192-design.github.io/Thiepcuoi/TSON6135AP.jpg" />
+  <meta property="og:image:secure_url" content="https://tvxd192-design.github.io/Thiepcuoi/TSON6135AP.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,10 +22,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Thiệp Cưới — Đặng Bảo Ngọc &amp; Phan Thị Quỳnh Nhi" />
   <meta name="twitter:description" content="Trân trọng kính mời đến dự lễ tân hôn • 18.01.2027 tại Đà Lạt" />
-  <meta name="twitter:image" content="https://tvxd192-design.github.io/Thiepcuoi/TSON5797.jpg" />
+  <meta name="twitter:image" content="https://tvxd192-design.github.io/Thiepcuoi/TSON6135AP.jpg" />
 
   <link rel="preload" as="image" href="hoa-tren-phai.png" fetchpriority="high" />
   <link rel="preload" as="image" href="hoa-duoi-trai.png" fetchpriority="high" />
+  <link rel="preload" as="audio" href="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).m4a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -45,7 +46,10 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+      -webkit-overflow-scrolling: touch;
+    }
     body {
       font-family: 'Cormorant Garamond', Georgia, serif;
       background: #e7e5de;
@@ -53,6 +57,8 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
     }
 
     .phone-frame {
@@ -60,9 +66,11 @@
       max-width: 480px;
       background: var(--cream);
       min-height: 100vh;
+      min-height: 100dvh;
       box-shadow: 0 24px 80px rgba(24, 28, 15, 0.25);
       position: relative;
       overflow-x: hidden;
+      transform: translateZ(0);
     }
 
     /* ===== ENVELOPE OVERLAY ===== */
@@ -78,8 +86,11 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      min-height: 100vh;
+      min-height: 100dvh;
       overflow: hidden;
       transition: opacity 0.65s ease, visibility 0.65s ease;
+      transform: translateZ(0);
     }
     #envelope-overlay.opened {
       opacity: 0;
@@ -96,6 +107,7 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .env-photo-insert {
@@ -241,10 +253,9 @@
       margin: 0 auto 2px;
       object-fit: contain;
       pointer-events: none;
-      filter: drop-shadow(0 6px 12px rgba(34, 39, 20, 0.14));
     }
 
-    /* ===== 1. CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ (ĐÃ CĂN CHỈNH KHÔNG CHE CHỮ) ===== */
+    /* ===== 1. CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ ===== */
     .couple-arch-wrap {
       position: relative;
       width: 100%;
@@ -267,7 +278,6 @@
       transform: scale(1.08);
       pointer-events: none;
       z-index: 1;
-      filter: drop-shadow(0 8px 16px rgba(34, 39, 20, 0.14));
     }
 
     .couple-arch-content {
@@ -295,11 +305,9 @@
       object-fit: contain;
       pointer-events: none;
       z-index: 5;
-      filter: drop-shadow(0 6px 14px rgba(34, 39, 20, 0.13));
       opacity: 0.96;
     }
 
-    /* 2. Hoa góc dưới trái thẻ địa điểm (đã thu nhỏ & đưa ra sau chữ) */
     .inner-floral-venue-left {
       width: 105px;
       bottom: -24px;
@@ -308,14 +316,12 @@
       opacity: 0.92;
     }
 
-    /* Hoa góc dưới phải phần Lịch trình */
     .inner-floral-timeline {
       bottom: -14px;
       right: -22px;
       width: 160px;
     }
 
-    /* Đảm bảo chữ và nút Google Maps luôn nổi lên trên hoa */
     .invite-box,
     .venue-card,
     .timeline-list {
@@ -329,7 +335,7 @@
 
     .corner-monogram {
       position: fixed;
-      top: 14px;
+      top: max(14px, env(safe-area-inset-top));
       right: max(14px, calc(50% - 226px));
       z-index: 1002;
       width: 38px;
@@ -345,20 +351,6 @@
       font-size: 18px;
       pointer-events: none;
     }
-    .side-credit {
-      position: fixed;
-      right: max(6px, calc(50% - 236px));
-      top: 52%;
-      transform: translateY(-50%) rotate(90deg);
-      transform-origin: right center;
-      z-index: 1001;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: rgba(42, 46, 33, 0.55);
-      pointer-events: none;
-      white-space: nowrap;
-    }
 
     .envelope-cta {
       margin-top: 14px;
@@ -370,12 +362,13 @@
       color: var(--olive-dark);
     }
 
-    /* ===== FLOATING BAR (ẨN NGOÀI BÌ, HIỆN TRONG THIỆP) ===== */
+    /* ===== FLOATING BAR ===== */
     .floating-bottom-bar {
       position: fixed;
       bottom: 12px;
+      padding-bottom: env(safe-area-inset-bottom);
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateZ(0);
       z-index: 1005;
       width: min(444px, 94vw);
       display: none;
@@ -440,25 +433,6 @@
       justify-content: center;
       padding: 0 4px;
     }
-
-    .status-toast {
-      position: fixed;
-      bottom: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 1006;
-      background: rgba(34, 39, 20, 0.92);
-      color: #f6e3a8;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      white-space: nowrap;
-    }
-    .status-toast.show { opacity: 1; }
 
     /* ===== MAIN SECTIONS ===== */
     .hero-top {
@@ -734,7 +708,7 @@
       justify-content: center;
       color: #fff;
       text-align: center;
-      padding: 20px 20px 80px;
+      padding: 20px 20px calc(80px + env(safe-area-inset-bottom));
     }
     .footer-thankyou::after {
       content: "";
@@ -757,53 +731,46 @@
     #lightbox.active { display: flex; }
     #lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 10px; }
 
-    #yt-player-wrap {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      left: -9999px;
-      top: -9999px;
-    }
-
-    /* ===== HIỆU ỨNG CHUYỂN CẢNH KHI CUỘN (SCROLL REVEAL) ===== */
+    /* ===== HIỆU ỨNG CHUYỂN CẢNH KHI CUỘN (TỐI ƯU GPU MƯỢT HƠN) ===== */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
     }
-    .reveal.from-left { transform: translateX(-36px); }
-    .reveal.from-right { transform: translateX(36px); }
-    .reveal.zoom-in { transform: scale(0.9); }
+    .reveal.from-left { transform: translate3d(-24px, 0, 0); }
+    .reveal.from-right { transform: translate3d(24px, 0, 0); }
+    .reveal.zoom-in { transform: scale3d(0.95, 0.95, 1); }
 
     .reveal.is-visible {
       opacity: 1;
-      transform: translate(0, 0) scale(1);
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
     }
 
     /* Chữ mở đầu chạy chậm & so le rõ hơn */
     .hero-top .reveal {
-      transition: opacity 2.0s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 2.0s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero-top .delay-1 { transition-delay: 0.4s; }
-    .hero-top .delay-2 { transition-delay: 0.8s; }
-    .hero-top .delay-3 { transition-delay: 1.25s; }
+    .hero-top .delay-1 { transition-delay: 0.3s; }
+    .hero-top .delay-2 { transition-delay: 0.6s; }
+    .hero-top .delay-3 { transition-delay: 0.95s; }
 
-    .delay-1 { transition-delay: 0.2s; }
-    .delay-2 { transition-delay: 0.4s; }
-    .delay-3 { transition-delay: 0.6s; }
+    .delay-1 { transition-delay: 0.12s; }
+    .delay-2 { transition-delay: 0.24s; }
+    .delay-3 { transition-delay: 0.36s; }
   </style>
 </head>
 <body>
 
-  <audio id="bg-music" loop preload="auto" playsinline></audio>
-  <div id="yt-player-wrap"><div id="yt-player"></div></div>
-
-  <div class="status-toast" id="status-toast"></div>
+  <!-- Gắn sẵn src để trình duyệt tải nhạc ngay lập tức khi mở link -->
+  <audio id="bg-music"
+         src="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).mp3"
+         loop
+         preload="auto"
+         autoplay
+         playsinline></audio>
 
   <div id="envelope-overlay">
     <div class="corner-monogram">N</div>
@@ -887,9 +854,8 @@
           CỦA CON CHÚNG TÔI
         </div>
 
-        <!-- KHỐI CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ -->
         <div class="couple-arch-wrap reveal zoom-in">
-          <img src="cong-hoa.png" alt="Cổng hoa cưới" class="couple-arch-bg" loading="lazy" />
+          <img src="cong-hoa.png" alt="Cổng hoa cưới" class="couple-arch-bg" loading="lazy" decoding="async" />
           <div class="couple-arch-content">
             <div class="meta-caps reveal" style="color:var(--muted); font-size: 10px;">Quý Nam</div>
             <div class="couple-big reveal delay-1">Đặng<br/>Bảo Ngọc</div>
@@ -900,8 +866,7 @@
         </div>
 
         <div class="venue-card reveal zoom-in">
-          <!-- Hoa góc dưới trái thẻ địa điểm -->
-          <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-venue-left" loading="lazy" />
+          <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-venue-left" loading="lazy" decoding="async" />
 
           <div class="fam-heading">Lễ Tân Hôn Tại Tư Gia</div>
           <div style="font-size:19px;font-weight:600;margin-bottom:12px;">06:00 • Thứ Hai, 18/01/2027 (11/12 Bính Ngọ)</div>
@@ -920,9 +885,9 @@
         <img src="hoa-tren-phai.png" alt="Hoa trang trí" class="floral-divider reveal zoom-in" decoding="async" />
         <div class="script-title reveal" style="text-align:center;color:var(--olive);font-size:44px;">Our Love</div>
         <div class="our-love-strip">
-          <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" loading="lazy" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
-          <img src="TSON7284.jpg" alt="Studio 2" class="reveal zoom-in delay-1" loading="lazy" onclick="zoomImg(this.src)" />
-          <img src="TSON6737.jpg" alt="Studio 3" class="reveal from-right delay-2" loading="lazy" onclick="zoomImg(this.src)" />
+          <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" loading="lazy" decoding="async" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
+          <img src="TSON7284.jpg" alt="Studio 2" class="reveal zoom-in delay-1" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
+          <img src="TSON6737.jpg" alt="Studio 3" class="reveal from-right delay-2" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
         </div>
       </div>
     </section>
@@ -937,12 +902,12 @@
     </section>
 
     <section class="album-2col">
-      <img src="TSON6135AP.jpg" alt="Ảnh 1" class="reveal from-left" loading="lazy" onclick="zoomImg(this.src)" />
-      <img src="TSON6340.jpg" alt="Ảnh 2" class="reveal from-right" loading="lazy" onclick="zoomImg(this.src)" />
-      <img src="TSON6063.jpg" alt="Ảnh 3" class="reveal zoom-in" loading="lazy" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
-      <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" class="reveal zoom-in" loading="lazy" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
-      <img src="TSON5572.jpg" alt="Ảnh 5" class="reveal from-left" loading="lazy" onclick="zoomImg(this.src)" />
-      <img src="TSON6737.jpg" alt="Ảnh 6" class="reveal from-right" loading="lazy" onclick="zoomImg(this.src)" />
+      <img src="TSON6135AP.jpg" alt="Ảnh 1" class="reveal from-left" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6340.jpg" alt="Ảnh 2" class="reveal from-right" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6063.jpg" alt="Ảnh 3" class="reveal zoom-in" loading="lazy" decoding="async" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
+      <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" class="reveal zoom-in" loading="lazy" decoding="async" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
+      <img src="TSON5572.jpg" alt="Ảnh 5" class="reveal from-left" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6737.jpg" alt="Ảnh 6" class="reveal from-right" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
     </section>
 
     <section class="timeline-wrap">
@@ -970,8 +935,7 @@
         </div>
       </div>
 
-      <!-- Hoa trang trí góc dưới phải Lịch trình -->
-      <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-timeline reveal from-right" loading="lazy" style="transform: scaleX(-1);" />
+      <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-timeline reveal from-right" loading="lazy" decoding="async" style="transform: scaleX(-1);" />
     </section>
 
     <footer class="footer-thankyou">
@@ -986,61 +950,20 @@
     <img id="lb-img" src="" alt="Phóng to ảnh" />
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    const GOOGLE_SCRIPT_URL = '';
-    const AUTO_SCROLL_PX_PER_SEC = 44;
-    const LOCAL_AUDIO_FILES = [
-      { src: 'Every Day I Love You - Boyzone (Piano Cover by Riyandi Kusuma).m4a', type: 'audio/mp4' },
-      { src: 'nhac-nen.m4a', type: 'audio/mp4' },
-      { src: 'nhac-nen.mp3', type: 'audio/mpeg' }
-    ];
-    const YT_VIDEO_ID = '9DMI3j2Aptg';
-    const YT_START_SEC = 45;
-
+    const AUTO_SCROLL_PX_PER_SEC = 42;
     const bgMusic = document.getElementById('bg-music');
-    let ytPlayer = null;
-    let ytReady = false;
-    let activeAudioMode = 'none';
-    let currentLocalAudio = '';
 
     let heartCount = 1;
     let autoScrollEnabled = false;
     let autoScrollRaf = null;
-    let autoScrollFrac = 0;
+    let autoScrollPos = 0;
     let lastFrameTime = 0;
-    let toastTimer = null;
     let cardOpened = false;
-
-    function showToast(msg) {
-      const el = document.getElementById('status-toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-    }
-
-    function onYouTubeIframeAPIReady() {
-      if (!window.YT || !YT.Player) return;
-      ytPlayer = new YT.Player('yt-player', {
-        videoId: YT_VIDEO_ID,
-        playerVars: {
-          autoplay: 0,
-          start: YT_START_SEC,
-          loop: 1,
-          playlist: YT_VIDEO_ID,
-          rel: 0
-        },
-        events: {
-          onReady: () => { ytReady = true; }
-        }
-      });
-    }
 
     function updateMusicBtn() {
       const btn = document.getElementById('music-fab');
-      const playing = activeAudioMode === 'local' ? !bgMusic.paused : activeAudioMode === 'yt';
-      if (playing) {
+      if (!bgMusic.paused) {
         btn.classList.add('active');
         btn.textContent = '❚❚ Nhạc';
       } else {
@@ -1049,92 +972,47 @@
       }
     }
 
-    function tryPlayLocalFile(fileObj) {
-      return new Promise((resolve) => {
-        let settled = false;
-        const done = (ok) => {
-          if (settled) return;
-          settled = true;
-          bgMusic.removeEventListener('error', onErr);
-          bgMusic.removeEventListener('canplay', onCanPlay);
-          resolve(ok);
-        };
-        const onErr = () => done(false);
-        const onCanPlay = async () => {
-          try {
-            await bgMusic.play();
-            done(true);
-          } catch (_) {
-            done(false);
-          }
-        };
-
-        bgMusic.addEventListener('error', onErr, { once: true });
-        bgMusic.addEventListener('canplay', onCanPlay, { once: true });
-
-        if (bgMusic.getAttribute('data-src') !== fileObj.src) {
-          bgMusic.innerHTML = `<source src="${fileObj.src}" type="${fileObj.type}" />`;
-          bgMusic.setAttribute('data-src', fileObj.src);
-          bgMusic.load();
-        } else if (bgMusic.readyState >= 2) {
-          bgMusic.play().then(() => done(true)).catch(() => done(false));
-        }
-
-        setTimeout(() => done(false), 1800);
-      });
-    }
-
-    async function playMusic() {
-      for (const fileObj of LOCAL_AUDIO_FILES) {
-        const ok = await tryPlayLocalFile(fileObj);
-        if (ok) {
-          activeAudioMode = 'local';
-          currentLocalAudio = fileObj.src;
+    function playMusicImmediate() {
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
           updateMusicBtn();
-          return;
-        }
-      }
-
-      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-        try {
-          ytPlayer.seekTo(YT_START_SEC, true);
-          ytPlayer.playVideo();
-          activeAudioMode = 'yt';
+          removeFirstInteractionListeners();
+        }).catch(() => {
           updateMusicBtn();
-          showToast('Chưa thấy .m4a/.mp3 — đang phát dự phòng YouTube');
-          return;
-        } catch (_) {}
+        });
       }
-
-      activeAudioMode = 'none';
-      updateMusicBtn();
-      showToast('Chưa tìm thấy file nhạc (hoặc bị chặn phát)');
     }
 
     function pauseMusic() {
       bgMusic.pause();
-      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-        try { ytPlayer.pauseVideo(); } catch (_) {}
-      }
-      activeAudioMode = 'none';
       updateMusicBtn();
     }
 
     function toggleMusic() {
-      const isPlaying = activeAudioMode === 'local' ? !bgMusic.paused : activeAudioMode === 'yt';
-      if (isPlaying) pauseMusic();
-      else playMusic();
+      if (!bgMusic.paused) pauseMusic();
+      else playMusicImmediate();
     }
 
-    function getScrollY() {
-      return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    }
+    // Tự động thử phát nhạc ngay khi mở link
+    document.addEventListener('DOMContentLoaded', () => {
+      playMusicImmediate();
+    });
 
-    function setScrollY(y) {
-      window.scrollTo(0, y);
-      document.documentElement.scrollTop = y;
-      document.body.scrollTop = y;
+    // Bắt mọi thao tác chạm/click đầu tiên để mở khóa nhạc trên iOS/Android/Zalo/Messenger
+    function onFirstUserInteraction() {
+      if (bgMusic.paused) {
+        playMusicImmediate();
+      }
     }
+    function removeFirstInteractionListeners() {
+      ['pointerdown', 'touchstart', 'click'].forEach((ev) => {
+        document.removeEventListener(ev, onFirstUserInteraction, true);
+      });
+    }
+    ['pointerdown', 'touchstart', 'click'].forEach((ev) => {
+      document.addEventListener(ev, onFirstUserInteraction, { capture: true, passive: true });
+    });
 
     function getScrollMax() {
       const frame = document.querySelector('.phone-frame');
@@ -1149,18 +1027,13 @@
     function autoScrollStep(now) {
       if (!autoScrollEnabled) return;
       if (!lastFrameTime) lastFrameTime = now;
-      const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
       lastFrameTime = now;
 
-      const cur = getScrollY();
       const maxScroll = getScrollMax();
-      if (cur < maxScroll - 2) {
-        autoScrollFrac += AUTO_SCROLL_PX_PER_SEC * dt;
-        const step = Math.floor(autoScrollFrac);
-        if (step >= 1) {
-          autoScrollFrac -= step;
-          setScrollY(Math.min(cur + step, maxScroll));
-        }
+      if (autoScrollPos < maxScroll - 1) {
+        autoScrollPos += AUTO_SCROLL_PX_PER_SEC * dt;
+        window.scrollTo({ top: autoScrollPos, behavior: 'auto' });
         autoScrollRaf = requestAnimationFrame(autoScrollStep);
       } else {
         stopAutoScroll();
@@ -1170,8 +1043,8 @@
     function startAutoScroll() {
       const btn = document.getElementById('auto-scroll-btn');
       autoScrollEnabled = true;
-      autoScrollFrac = 0;
-      lastFrameTime = performance.now();
+      autoScrollPos = window.scrollY || document.documentElement.scrollTop || 0;
+      lastFrameTime = 0;
       btn.classList.add('active');
       btn.textContent = '❚❚ Cuộn';
       cancelAnimationFrame(autoScrollRaf);
@@ -1194,7 +1067,7 @@
     let openedAt = 0;
     ['wheel', 'touchmove'].forEach(ev => {
       window.addEventListener(ev, () => {
-        if (autoScrollEnabled && Date.now() - openedAt > 1500) stopAutoScroll();
+        if (autoScrollEnabled && Date.now() - openedAt > 1200) stopAutoScroll();
       }, { passive: true });
     });
 
@@ -1203,20 +1076,19 @@
       cardOpened = true;
       document.getElementById('envelope-overlay').classList.add('opened');
       document.querySelector('.floating-bottom-bar').classList.add('show');
-      setScrollY(0);
-      playMusic();
+      window.scrollTo(0, 0);
+      autoScrollPos = 0;
+      playMusicImmediate();
 
-      // Đợi phong bì mờ đi (650ms) rồi mới bắt đầu chạy chữ mở đầu
       setTimeout(() => {
         document.querySelectorAll('.hero-top .reveal').forEach((el) => {
           el.classList.add('is-visible');
         });
-      }, 650);
+      }, 500);
 
-      // Đợi chữ mở đầu hiện ra rõ ràng (3.8s) rồi mới bắt đầu tự động cuộn
       setTimeout(() => {
         if (!autoScrollEnabled) startAutoScroll();
-      }, 3800);
+      }, 3400);
     }
 
     function sendHeart() {
@@ -1260,48 +1132,18 @@
       document.getElementById('lightbox').classList.add('active');
     }
 
-    async function handleRSVP(e) {
-      e.preventDefault();
-      const attend = document.querySelector('input[name="attend"]:checked').value;
-      const payload = {
-        name: document.getElementById('r-name').value.trim(),
-        phone: document.getElementById('r-phone').value.trim(),
-        attend,
-        guests: document.getElementById('r-guests').value,
-        note: document.getElementById('r-note').value.trim(),
-        time: new Date().toISOString()
-      };
-      const list = JSON.parse(localStorage.getItem('wedding_rsvp_2027') || '[]');
-      list.push(payload);
-      localStorage.setItem('wedding_rsvp_2027', JSON.stringify(list));
-
-      if (GOOGLE_SCRIPT_URL) {
-        try {
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {}
-      }
-      document.getElementById('rsvp-msg').textContent = `Cảm ơn ${payload.name}, đã ghi nhận xác nhận.`;
-      e.target.reset();
-    }
-
-    // Hiệu ứng xuất hiện khi cuộn ra gần giữa màn hình hơn
+    // Chỉ hiện ra 1 lần khi cuộn tới, không ẩn lại để tránh giật
     const revealEls = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       if (!cardOpened) return;
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-        } else {
-          entry.target.classList.remove('is-visible');
+          observer.unobserve(entry.target);
         }
       });
     }, {
-      rootMargin: '-22% 0px -22% 0px',
+      rootMargin: '0px 0px -8% 0px',
       threshold: 0.05
     });
 
