@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thiệp Cưới Online — Đặng Bảo Ngọc &amp; Phan Thị Quỳnh Nhi</title>
+  <link rel="preload" as="image" href="hoa-tren-phai.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="hoa-duoi-trai.png" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -665,8 +667,8 @@
     .reveal {
       opacity: 0;
       transform: translateY(32px);
-      transition: opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
     .reveal.from-left { transform: translateX(-36px); }
@@ -677,6 +679,15 @@
       opacity: 1;
       transform: translate(0, 0) scale(1);
     }
+
+    /* Chữ mở đầu chạy chậm & so le rõ hơn */
+    .hero-top .reveal {
+      transition: opacity 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-top .delay-1 { transition-delay: 0.45s; }
+    .hero-top .delay-2 { transition-delay: 0.9s; }
+    .hero-top .delay-3 { transition-delay: 1.4s; }
 
     .delay-1 { transition-delay: 0.25s; }
     .delay-2 { transition-delay: 0.5s; }
@@ -692,19 +703,18 @@
 
   <div id="envelope-overlay">
     <div class="corner-monogram">N</div>
-    <div class="side-credit">Built with Zenlove</div>
 
     <div class="envelope-stage" onclick="openCard()">
       <div class="env-back-flap"></div>
       <div class="env-photo-insert"></div>
 
-      <img src="hoa-tren-phai.png" alt="Hoa góc trên phải" class="floral-top-right" />
+      <img src="hoa-tren-phai.png" alt="Hoa góc trên phải" class="floral-top-right" loading="eager" fetchpriority="high" decoding="async" />
 
       <div class="env-body">
         <div class="wax-seal-3d" title="Chạm để mở thiệp"></div>
       </div>
 
-      <img src="hoa-duoi-trai.png" alt="Hoa góc dưới trái" class="floral-bottom-left" />
+      <img src="hoa-duoi-trai.png" alt="Hoa góc dưới trái" class="floral-bottom-left" loading="eager" fetchpriority="high" decoding="async" />
 
       <div class="scallop-nameplate">
         <div class="names">Quỳnh Nhi</div>
@@ -793,12 +803,12 @@
       </div>
 
       <div style="margin-top:34px;">
-        <img src="hoa-tren-phai.png" alt="Hoa trang trí" class="floral-divider reveal zoom-in" />
+        <img src="hoa-tren-phai.png" alt="Hoa trang trí" class="floral-divider reveal zoom-in" decoding="async" />
         <div class="script-title reveal" style="text-align:center;color:var(--olive);font-size:44px;">Our Love</div>
         <div class="our-love-strip">
-          <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
-          <img src="TSON7284.jpg" alt="Studio 2" class="reveal zoom-in delay-1" onclick="zoomImg(this.src)" />
-          <img src="TSON6737.jpg" alt="Studio 3" class="reveal from-right delay-2" onclick="zoomImg(this.src)" />
+          <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" loading="lazy" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
+          <img src="TSON7284.jpg" alt="Studio 2" class="reveal zoom-in delay-1" loading="lazy" onclick="zoomImg(this.src)" />
+          <img src="TSON6737.jpg" alt="Studio 3" class="reveal from-right delay-2" loading="lazy" onclick="zoomImg(this.src)" />
         </div>
       </div>
     </section>
@@ -813,12 +823,12 @@
     </section>
 
     <section class="album-2col">
-      <img src="TSON6135AP.jpg" alt="Ảnh 1" class="reveal from-left" onclick="zoomImg(this.src)" />
-      <img src="TSON6340.jpg" alt="Ảnh 2" class="reveal from-right" onclick="zoomImg(this.src)" />
-      <img src="TSON6063.jpg" alt="Ảnh 3" class="reveal zoom-in" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
-      <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" class="reveal zoom-in" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
-      <img src="TSON5572.jpg" alt="Ảnh 5" class="reveal from-left" onclick="zoomImg(this.src)" />
-      <img src="TSON6737.jpg" alt="Ảnh 6" class="reveal from-right" onclick="zoomImg(this.src)" />
+      <img src="TSON6135AP.jpg" alt="Ảnh 1" class="reveal from-left" loading="lazy" onclick="zoomImg(this.src)" />
+      <img src="TSON6340.jpg" alt="Ảnh 2" class="reveal from-right" loading="lazy" onclick="zoomImg(this.src)" />
+      <img src="TSON6063.jpg" alt="Ảnh 3" class="reveal zoom-in" loading="lazy" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
+      <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" class="reveal zoom-in" loading="lazy" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
+      <img src="TSON5572.jpg" alt="Ảnh 5" class="reveal from-left" loading="lazy" onclick="zoomImg(this.src)" />
+      <img src="TSON6737.jpg" alt="Ảnh 6" class="reveal from-right" loading="lazy" onclick="zoomImg(this.src)" />
     </section>
 
     <section class="timeline-wrap">
@@ -883,6 +893,7 @@
     let autoScrollFrac = 0;
     let lastFrameTime = 0;
     let toastTimer = null;
+    let cardOpened = false;
 
     function showToast(msg) {
       const el = document.getElementById('status-toast');
@@ -1072,13 +1083,23 @@
 
     function openCard() {
       openedAt = Date.now();
+      cardOpened = true;
       document.getElementById('envelope-overlay').classList.add('opened');
       document.querySelector('.floating-bottom-bar').classList.add('show');
       setScrollY(0);
       playMusic();
+
+      // Đợi phong bì mờ đi (650ms) rồi mới bắt đầu chạy chữ mở đầu
+      setTimeout(() => {
+        document.querySelectorAll('.hero-top .reveal').forEach((el) => {
+          el.classList.add('is-visible');
+        });
+      }, 650);
+
+      // Đợi chữ mở đầu hiện ra rõ ràng (3.8s) rồi mới bắt đầu tự động cuộn
       setTimeout(() => {
         if (!autoScrollEnabled) startAutoScroll();
-      }, 300);
+      }, 3800);
     }
 
     function sendHeart() {
@@ -1154,6 +1175,7 @@
     // Hiệu ứng xuất hiện khi cuộn trang (Scroll Reveal) — chạy lại khi cuộn ngược lên
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
+      if (!cardOpened) return; // Chưa mở phong bì thì chưa chạy hiệu ứng
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
