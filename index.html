@@ -26,7 +26,7 @@
 
   <link rel="preload" as="image" href="hoa-tren-phai.png" fetchpriority="high" />
   <link rel="preload" as="image" href="hoa-duoi-trai.png" fetchpriority="high" />
-  <link rel="preload" as="audio" href="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).m4a" />
+  <link rel="preload" as="audio" href="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).mp3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -764,9 +764,9 @@
 </head>
 <body>
 
-  <!-- Gắn sẵn src để trình duyệt tải nhạc ngay lập tức khi mở link -->
+  <!-- Gắn sẵn src MP3 để trình duyệt tải nhạc ngay lập tức khi mở link -->
   <audio id="bg-music"
-         src="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).m4a"
+         src="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).mp3"
          loop
          preload="auto"
          autoplay
@@ -855,7 +855,7 @@
         </div>
 
         <div class="couple-arch-wrap reveal zoom-in">
-          <img src="cong-hoa.png" alt="Cổng hoa cưới" class="couple-arch-bg" loading="lazy" decoding="async" />
+          <img src="cong-hoa.png" alt="Cổng hoa cưới" class="couple-arch-bg" loading="eager" decoding="async" />
           <div class="couple-arch-content">
             <div class="meta-caps reveal" style="color:var(--muted); font-size: 10px;">Quý Nam</div>
             <div class="couple-big reveal delay-1">Đặng<br/>Bảo Ngọc</div>
@@ -866,7 +866,7 @@
         </div>
 
         <div class="venue-card reveal zoom-in">
-          <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-venue-left" loading="lazy" decoding="async" />
+          <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-venue-left" loading="eager" decoding="async" />
 
           <div class="fam-heading">Lễ Tân Hôn Tại Tư Gia</div>
           <div style="font-size:19px;font-weight:600;margin-bottom:12px;">06:00 • Thứ Hai, 18/01/2027 (11/12 Bính Ngọ)</div>
@@ -882,12 +882,12 @@
       </div>
 
       <div style="margin-top:34px;">
-        <img src="hoa-tren-phai.png" alt="Hoa trang trí" class="floral-divider reveal zoom-in" decoding="async" />
+        <img src="hoa-tren-phai.png" alt="Hoa trang trí" class="floral-divider reveal zoom-in" loading="eager" decoding="async" />
         <div class="script-title reveal" style="text-align:center;color:var(--olive);font-size:44px;">Our Love</div>
         <div class="our-love-strip">
-          <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" loading="lazy" decoding="async" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
-          <img src="TSON7284.jpg" alt="Studio 2" class="reveal zoom-in delay-1" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
-          <img src="TSON6737.jpg" alt="Studio 3" class="reveal from-right delay-2" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
+          <img src="TSON6700.jpg" alt="Studio 1" class="reveal from-left" loading="eager" decoding="async" onclick="zoomImg(this.src)" style="object-position: center 15%;" />
+          <img src="TSON7284.jpg" alt="Studio 2" class="reveal zoom-in delay-1" loading="eager" decoding="async" onclick="zoomImg(this.src)" />
+          <img src="TSON6737.jpg" alt="Studio 3" class="reveal from-right delay-2" loading="eager" decoding="async" onclick="zoomImg(this.src)" />
         </div>
       </div>
     </section>
@@ -902,12 +902,12 @@
     </section>
 
     <section class="album-2col">
-      <img src="TSON6135AP.jpg" alt="Ảnh 1" class="reveal from-left" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
-      <img src="TSON6340.jpg" alt="Ảnh 2" class="reveal from-right" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
-      <img src="TSON6063.jpg" alt="Ảnh 3" class="reveal zoom-in" loading="lazy" decoding="async" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
-      <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" class="reveal zoom-in" loading="lazy" decoding="async" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
-      <img src="TSON5572.jpg" alt="Ảnh 5" class="reveal from-left" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
-      <img src="TSON6737.jpg" alt="Ảnh 6" class="reveal from-right" loading="lazy" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6135AP.jpg" alt="Ảnh 1" class="reveal from-left" loading="eager" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6340.jpg" alt="Ảnh 2" class="reveal from-right" loading="eager" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6063.jpg" alt="Ảnh 3" class="reveal zoom-in" loading="eager" decoding="async" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
+      <img src="TSON6819-Recovered.jpg" alt="Ảnh 4" class="reveal zoom-in" loading="eager" decoding="async" onclick="zoomImg(this.src)" style="grid-column: 1 / -1; aspect-ratio: auto; height: auto;" />
+      <img src="TSON5572.jpg" alt="Ảnh 5" class="reveal from-left" loading="eager" decoding="async" onclick="zoomImg(this.src)" />
+      <img src="TSON6737.jpg" alt="Ảnh 6" class="reveal from-right" loading="eager" decoding="async" onclick="zoomImg(this.src)" />
     </section>
 
     <section class="timeline-wrap">
@@ -935,7 +935,7 @@
         </div>
       </div>
 
-      <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-timeline reveal from-right" loading="lazy" decoding="async" style="transform: scaleX(-1);" />
+      <img src="hoa-duoi-trai.png" alt="" class="inner-floral inner-floral-timeline reveal from-right" loading="eager" decoding="async" style="transform: scaleX(-1);" />
     </section>
 
     <footer class="footer-thankyou">
@@ -951,13 +951,13 @@
   </div>
 
   <script>
-    const AUTO_SCROLL_PX_PER_SEC = 42;
+    const AUTO_SCROLL_PX_PER_SEC = 60;
     const bgMusic = document.getElementById('bg-music');
 
     let heartCount = 1;
     let autoScrollEnabled = false;
     let autoScrollRaf = null;
-    let autoScrollPos = 0;
+    let scrollAccumulator = 0;
     let lastFrameTime = 0;
     let cardOpened = false;
 
@@ -1031,9 +1031,10 @@
       lastFrameTime = now;
 
       const maxScroll = getScrollMax();
-      if (autoScrollPos < maxScroll - 1) {
-        autoScrollPos += AUTO_SCROLL_PX_PER_SEC * dt;
-        window.scrollTo({ top: autoScrollPos, behavior: 'auto' });
+      if (scrollAccumulator < maxScroll - 1) {
+        scrollAccumulator += AUTO_SCROLL_PX_PER_SEC * dt;
+        document.documentElement.scrollTop = scrollAccumulator;
+        document.body.scrollTop = scrollAccumulator;
         autoScrollRaf = requestAnimationFrame(autoScrollStep);
       } else {
         stopAutoScroll();
@@ -1043,7 +1044,7 @@
     function startAutoScroll() {
       const btn = document.getElementById('auto-scroll-btn');
       autoScrollEnabled = true;
-      autoScrollPos = window.scrollY || document.documentElement.scrollTop || 0;
+      scrollAccumulator = window.scrollY || document.documentElement.scrollTop || 0;
       lastFrameTime = 0;
       btn.classList.add('active');
       btn.textContent = '❚❚ Cuộn';
@@ -1077,7 +1078,7 @@
       document.getElementById('envelope-overlay').classList.add('opened');
       document.querySelector('.floating-bottom-bar').classList.add('show');
       window.scrollTo(0, 0);
-      autoScrollPos = 0;
+      scrollAccumulator = 0;
       playMusicImmediate();
 
       setTimeout(() => {
