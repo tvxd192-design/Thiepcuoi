@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới Online — Đặng Bảo Ngọc &amp; Phan Thị Quỳnh Nhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --olive: #4f5734;
+      --olive-dark: #3a4124;
+      --olive-mid: #5b643d;
+      --cream: #f7f6f2;
+      --paper: #ffffff;
+      --ink: #2a2e21;
+      --muted: #656b58;
+      --gold: #c9ab63;
+      --seal-red: #b83232;
+      --line: rgba(79, 87, 52, 0.2);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: #e7e5de;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 480px;
+      background: var(--cream);
+      min-height: 100vh;
+      box-shadow: 0 24px 80px rgba(24, 28, 15, 0.25);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Phong bì mở thiệp kiểu Zenlove */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(201, 171, 99, 0.08), transparent 45%),
+        linear-gradient(180deg, #faf9f6 0%, #f1efe9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: min(410px, 94vw);
+      height: 550px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .env-photo-insert {
+      position: absolute;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 73%;
+      height: 365px;
+      border-radius: 10px 10px 0 0;
+      overflow: hidden;
+      background: #dfe2da url('TSON6700.jpg') center 12%/cover no-repeat;
+      box-shadow: 0 12px 30px rgba(25, 29, 17, 0.18);
+      border: 4px solid #ffffff;
+      border-bottom: none;
+      z-index: 2;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-stage:hover .env-photo-insert {
+      transform: translateX(-50%) translateY(-10px);
+    }
+
+    .env-back-flap {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84%;
+      height: 150px;
+      background: linear-gradient(180deg, #3c4327 0%, #4b5332 100%);
+      clip-path: polygon(0 45%, 50% 0, 100% 45%, 100% 100%, 0 100%);
+      border-radius: 6px;
+      z-index: 1;
+    }
+
+    .env-body {
+      position: relative;
+      width: 84%;
+      height: 238px;
+      background: linear-gradient(165deg, #5c653e 0%, #4a5231 55%, #3b4226 100%);
+      border-radius: 6px 6px 14px 14px;
+      box-shadow: 0 22px 48px rgba(34, 39, 20, 0.28);
+      z-index: 4;
+      overflow: visible;
+    }
+    .env-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 6px 6px 14px 14px;
+      background:
+        linear-gradient(28deg, rgba(255,255,255,0.08) 0%, transparent 55%),
+        linear-gradient(135deg, #626c43 0%, #495130 60%, #394024 100%);
+      clip-path: polygon(0 0, 50% 62%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .wax-seal-3d {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f2dca0 0%, #cfa959 55%, #8c6d2c 100%);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.32),
+        inset 0 2px 4px rgba(255, 250, 228, 0.7),
+        inset 0 -3px 6px rgba(80, 58, 16, 0.45);
+      border: 2px solid rgba(255, 245, 210, 0.6);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wax-seal-3d::after {
+      content: "";
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(94, 69, 22, 0.42);
+    }
+
+    .scallop-nameplate {
+      position: absolute;
+      right: 2px;
+      bottom: 8px;
+      width: 215px;
+      padding: 26px 18px 24px;
+      background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f7f3e6 70%, #ece5d0 100%);
+      border-radius: 46% 46% 36% 36% / 26% 26% 22% 22%;
+      box-shadow:
+        0 14px 32px rgba(34, 39, 20, 0.2),
+        inset 0 0 0 2px rgba(201, 171, 99, 0.35),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(79, 87, 52, 0.16);
+      text-align: center;
+      z-index: 8;
+      transform: rotate(-2deg);
+    }
+    .scallop-nameplate .names {
+      font-family: 'Alex Brush', cursive;
+      font-size: 32px;
+      line-height: 1.05;
+      color: #212c56;
+    }
+    .scallop-nameplate .amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #4f5734;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+
+    .floral-top-right {
+      position: absolute;
+      top: 38px;
+      right: -12px;
+      width: 175px;
+      z-index: 7;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.14));
+    }
+    .floral-bottom-left {
+      position: absolute;
+      bottom: 4px;
+      left: -14px;
+      width: 175px;
+      z-index: 7;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.14));
+    }
+
+    .corner-monogram {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 226px));
+      z-index: 1002;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(58, 65, 36, 0.55);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--olive-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Alex Brush', cursive;
+      font-size: 18px;
+      pointer-events: none;
+    }
+    .side-credit {
+      position: fixed;
+      right: max(6px, calc(50% - 236px));
+      top: 52%;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: right center;
+      z-index: 1001;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: rgba(42, 46, 33, 0.55);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .envelope-cta {
+      margin-top: 14px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+    }
+
+    /* Thanh điều hướng nổi phía dưới */
+    .floating-bottom-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1005;
+      width: min(444px, 94vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .floating-bottom-bar > * { pointer-events: auto; }
+    .pill-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(58, 65, 36, 0.92);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      white-space: nowrap;
+    }
+    .pill-btn.active {
+      background: var(--gold);
+      color: #242914;
+      font-weight: 600;
+    }
+    .heart-fab {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: #f35369;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(243, 83, 105, 0.45);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .heart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: #f35369;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    /* Khối 1: Hero ảnh studio */
+    .hero-top {
+      position: relative;
+      height: 540px;
+      background: var(--olive-dark) url('TSON6700.jpg') center 18%/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 22px;
+      color: #fff;
+    }
+    .hero-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(30,35,19,0.12), rgba(30,35,19,0.72));
+    }
+    .hero-top-content { position: relative; z-index: 2; text-align: center; }
+    .script-title { font-family: 'Alex Brush', cursive; font-size: 54px; line-height: 1.05; }
+    .meta-caps {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .sub-announcement {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.95;
+    }
+
+    /* Khối 2: Đếm ngược */
+    .band-olive {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 34px 20px;
+    }
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .cd-cell {
+      background: var(--olive-dark);
+      border-radius: 10px;
+      padding: 14px 6px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .cd-val { font-size: 32px; font-weight: 700; line-height: 1.1; }
+    .cd-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    /* Khối 3: Banner JUST MARRIED */
+    .just-married-banner {
+      position: relative;
+      height: 300px;
+      background: #2f3520 url('TSON5572.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+    }
+    .just-married-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(25, 29, 17, 0.36);
+    }
+    .just-married-banner span {
+      position: relative;
+      z-index: 2;
+      font-family: 'Alex Brush', cursive;
+      font-size: 64px;
+      text-shadow: 0 6px 22px rgba(0,0,0,0.45);
+    }
+
+    /* Khối 4: Nhà Trai / Nhà Gái + Tiệc chung vui */
+    .section-cream { padding: 36px 20px; background: var(--cream); }
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .fam-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      margin-bottom: 6px;
+    }
+    .fam-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .fam-addr {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .invite-box { text-align: center; padding-top: 24px; }
+    .announcement-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--olive-dark);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .couple-big { font-family: 'Alex Brush', cursive; font-size: 48px; color: var(--olive); line-height: 1.1; }
+    .venue-card {
+      margin-top: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .btn-map {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--olive);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Khối 5: OUR LOVE */
+    .our-love-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .our-love-strip img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Khối 6: Lịch tháng 1/2027 */
+    .cal-panel {
+      background: var(--olive);
+      color: var(--cream);
+      padding: 34px 22px;
+    }
+    .cal-head { text-align: center; font-size: 26px; margin-bottom: 14px; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+    }
+    .cal-dow { opacity: 0.72; font-size: 11px; padding-bottom: 6px; }
+    .cal-day { padding: 8px 0; border-radius: 50%; }
+    .cal-day.lunar { border: 1.5px solid var(--gold); color: #f6e3a8; font-weight: 600; }
+    .cal-day.wedding { background: var(--seal-red); color: #fff; font-weight: 700; }
+
+    /* Khối 7: Album 2 cột */
+    .album-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 24px 16px;
+    }
+    .album-2col img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Khối 8: RSVP */
+    .rsvp-wrap { padding: 34px 20px; background: var(--cream); }
+    .rsvp-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+    .radio-group { display: grid; gap: 10px; margin: 12px 0 14px; }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 999px;
+      background: var(--olive);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    #rsvp-msg {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      color: var(--olive);
+    }
+
+    /* Khối 9: Footer */
+    .footer-thankyou {
+      position: relative;
+      height: 340px;
+      background: var(--olive-dark) url('TSON6340.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px 20px 80px;
+    }
+    .footer-thankyou::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 39, 20, 0.56);
+    }
+    .footer-thankyou > div { position: relative; z-index: 2; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #lightbox.active { display: flex; }
+    #lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Nhạc nền nhúng trực tiếp bằng file MP3 (đặt file nhac-nen.mp3 cùng thư mục) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="nhac-nen.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Phong bì mở thiệp kiểu mới -->
+  <div id="envelope-overlay">
+    <div class="corner-monogram">N</div>
+    <div class="side-credit">Built with Zenlove</div>
+
+    <div class="envelope-stage" onclick="openCard()">
+      <div class="env-back-flap"></div>
+      <div class="env-photo-insert"></div>
+
+      <svg class="floral-top-right" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M165 10C152 46 150 85 168 125" stroke="#4f6437" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="148" cy="52" rx="14" ry="26" transform="rotate(-22 148 52)" fill="#7d9658"/>
+        <ellipse cx="182" cy="70" rx="14" ry="26" transform="rotate(28 182 70)" fill="#5f7842"/>
+        <ellipse cx="122" cy="118" rx="22" ry="11" transform="rotate(-20 122 118)" fill="#6f894d"/>
+        <ellipse cx="195" cy="138" rx="22" ry="11" transform="rotate(24 195 138)" fill="#576e3c"/>
+        <path d="M172 10C186 38 179 68 164 82C155 58 158 28 172 10Z" fill="#f7f5ef" stroke="#d8d2c2"/>
+        <path d="M196 54C208 82 195 110 176 120C170 96 178 68 196 54Z" fill="#f3efe4" stroke="#d8d2c2"/>
+        <circle cx="145" cy="148" r="24" fill="#f2d6b6"/>
+        <circle cx="145" cy="148" r="14" fill="#e6be94"/>
+        <circle cx="182" cy="166" r="20" fill="#a8c47a"/>
+        <circle cx="126" cy="176" r="20" fill="#99b66b"/>
+        <circle cx="158" cy="186" r="25" fill="#faf7f0" stroke="#e4decb"/>
+        <circle cx="158" cy="186" r="10" fill="#e8cba3"/>
+      </svg>
+
+      <div class="env-body">
+        <div class="wax-seal-3d" title="Chạm để mở thiệp"></div>
+      </div>
+
+      <svg class="floral-bottom-left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="52" cy="128" rx="26" ry="13" transform="rotate(-35 52 128)" fill="#6a8349"/>
+        <ellipse cx="118" cy="152" rx="28" ry="13" transform="rotate(18 118 152)" fill="#566e3b"/>
+        <ellipse cx="78" cy="178" rx="25" ry="12" transform="rotate(-12 78 178)" fill="#7d9658"/>
+        <circle cx="88" cy="122" r="24" fill="#f4d8b8"/>
+        <circle cx="88" cy="122" r="12" fill="#e4b98d"/>
+        <circle cx="126" cy="124" r="22" fill="#faf7f0" stroke="#e4decb"/>
+        <circle cx="126" cy="124" r="9" fill="#e5c89f"/>
+        <circle cx="62" cy="156" r="19" fill="#a7c278"/>
+        <circle cx="106" cy="162" r="20" fill="#97b368"/>
+      </svg>
+
+      <div class="scallop-nameplate">
+        <div class="names">Quỳnh Nhi</div>
+        <div class="amp">&amp;</div>
+        <div class="names">Bảo Ngọc</div>
+      </div>
+    </div>
+
+    <div class="envelope-cta">Chạm vào phong bì để mở thiệp</div>
+  </div>
+
+  <!-- Thanh điều hướng nổi phía dưới -->
+  <div class="floating-bottom-bar">
+    <a class="pill-btn" href="#rsvp-section">✉ Lời chúc</a>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button class="pill-btn" id="auto-scroll-btn" onclick="toggleAutoScroll()" title="Bật/Tắt tự động cuộn">▶ Cuộn</button>
+      <button class="pill-btn" id="music-fab" onclick="toggleMusic()" title="Bật/Tắt nhạc nền">♪ Nhạc</button>
+      <button class="heart-fab" onclick="sendHeart()" title="Bắn tim">
+        ♥
+        <span class="heart-badge" id="heart-count">1</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <!-- Hero -->
+    <header class="hero-top">
+      <div class="hero-top-content">
+        <div class="meta-caps">Trân trọng báo tin lễ tân hôn</div>
+        <div class="sub-announcement">Của con chúng tôi</div>
+        <h1 class="script-title">Bảo Ngọc &amp; Quỳnh Nhi</h1>
+        <div class="meta-caps" style="margin-top:6px;">18 . 01 . 2027 • 11 THÁNG 12 BÍNH NGỌ</div>
+      </div>
+    </header>
+
+    <!-- Đếm ngược -->
+    <section class="band-olive">
+      <div class="meta-caps" style="text-align:center;margin-bottom:14px;">Đếm ngược ngày chung vui</div>
+      <div class="cd-row">
+        <div class="cd-cell"><div class="cd-val" id="cd-d">00</div><div class="cd-lbl">Ngày</div></div>
+        <div class="cd-cell"><div class="cd-val" id="cd-h">00</div><div class="cd-lbl">Giờ</div></div>
+        <div class="cd-cell"><div class="cd-val" id="cd-m">00</div><div class="cd-lbl">Phút</div></div>
+        <div class="cd-cell"><div class="cd-val" id="cd-s">00</div><div class="cd-lbl">Giây</div></div>
+      </div>
+    </section>
+
+    <!-- Banner Just Married -->
+    <section class="just-married-banner">
+      <span>Just Married</span>
+    </section>
+
+    <!-- Hai họ & Tiệc chung vui (Sảnh Camellia) -->
+    <section class="section-cream">
+      <div class="families-grid">
+        <div>
+          <div class="fam-heading">Nhà Trai:</div>
+          <div class="fam-line">ÔNG: ĐẶNG BẢO CHUNG</div>
+          <div class="fam-line">NHŨ DANH BÀ: NGUYỄN THỊ XUÂN</div>
+          <div class="fam-addr">59 Nguyễn Thái Bình, P. Lâm Viên,<br/>Đà Lạt, Tỉnh Lâm Đồng</div>
+        </div>
+        <div>
+          <div class="fam-heading">Nhà Gái:</div>
+          <div class="fam-line">ÔNG: PHAN HỮU TÝ</div>
+          <div class="fam-line">BÀ: NGUYỄN THỊ NHẬT TÂN</div>
+          <div class="fam-addr">Xóm 1, Thôn La Vân Thượng,<br/>Xã Quảng Điền, Thành Phố Huế</div>
+        </div>
+      </div>
+
+      <div class="invite-box">
+        <div class="announcement-heading">
+          TRÂN TRỌNG BÁO TIN LỄ TÂN HÔN<br/>
+          CỦA CON CHÚNG TÔI
+        </div>
+        <div class="meta-caps" style="color:var(--muted);">Quý Nam</div>
+        <div class="couple-big">Đặng Bảo Ngọc</div>
+        <div style="font-style:italic;color:var(--muted);">and</div>
+        <div class="couple-big">Phan Thị Quỳnh Nhi</div>
+        <div class="meta-caps" style="color:var(--muted);margin-top:4px;">Quý Nữ</div>
+
+        <div class="venue-card">
+          <div class="fam-heading">Lễ Tân Hôn Tại Tư Gia</div>
+          <div style="font-size:19px;font-weight:600;margin-bottom:12px;">06:00 • Thứ Hai, 18/01/2027 (11/12 Bính Ngọ)</div>
+
+          <div class="fam-heading">Tiệc Chung Vui</div>
+          <div style="font-size:20px;font-weight:600;color:var(--olive);">11:30 • Nhà hàng Thung Lũng Cá (Sảnh Camellia)</div>
+          <div class="fam-addr">25/10 Phan Chu Trinh, Phường 9, TP. Đà Lạt, Tỉnh Lâm Đồng</div>
+          <a class="btn-map" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=25%2F10+Phan+Chu+Trinh%2C+Ph%C6%B0%E1%BB%9Dng+9%2C+%C4%90%C3%A0+L%E1%BA%A1t%2C+L%C3%A2m+%C4%90%E1%BB%93ng">
+            Mở Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top:34px;">
+        <div class="script-title" style="text-align:center;color:var(--olive);font-size:44px;">Our Love</div>
+        <div class="our-love-strip">
+          <img src="TSON6819-Recovered.jpg" alt="Studio 1" onclick="zoomImg(this.src)" />
+          <img src="TSON7284.jpg" alt="Studio 2" onclick="zoomImg(this.src)" />
+          <img src="TSON6737.jpg" alt="Studio 3" onclick="zoomImg(this.src)" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Lịch tháng 1/2027 -->
+    <section class="cal-panel">
+      <div class="meta-caps" style="text-align:center;opacity:0.85;">Save The Date</div>
+      <div class="cal-head">Tháng 1 / 2027</div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div style="text-align:center;font-family:'Montserrat',sans-serif;font-size:11px;margin-top:12px;opacity:0.9;">
+        ○ 11: Mốc lịch tham chiếu (11/12 Bính Ngọ) &nbsp;|&nbsp; ● 18: Ngày cưới (18/01/2027)
+      </div>
+    </section>
+
+    <!-- Album lưới 2 cột -->
+    <section class="album-2col">
+      <img src="TSON5797.jpg" alt="Ảnh 1" onclick="zoomImg(this.src)" />
+      <img src="TSON6135AP.jpg" alt="Ảnh 2" onclick="zoomImg(this.src)" />
+      <img src="TSON6063.jpg" alt="Ảnh 3" onclick="zoomImg(this.src)" />
+      <img src="TSON6135.jpg" alt="Ảnh 4" onclick="zoomImg(this.src)" />
+      <img src="TSON5572.jpg" alt="Ảnh 5" onclick="zoomImg(this.src)" />
+      <img src="TSON6700.jpg" alt="Ảnh 6" onclick="zoomImg(this.src)" />
+    </section>
+
+    <!-- Form RSVP -->
+    <section class="rsvp-wrap" id="rsvp-section">
+      <div class="rsvp-card">
+        <div class="script-title" style="text-align:center;color:var(--olive);font-size:42px;">Xác Nhận Tham Dự</div>
+        <form id="rsvp-form" onsubmit="handleRSVP(event)">
+          <input type="text" id="r-name" placeholder="Họ và tên quý khách *" required />
+          <input type="tel" id="r-phone" placeholder="Số điện thoại (tuỳ chọn)" />
+
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="attend" value="Có, tôi sẽ tham dự" checked style="width:auto;margin:0;" />
+              <span>Có, tôi sẽ tham dự tiệc (Sảnh Camellia)</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="attend" value="Tôi bận, rất tiếc không thể tham dự" style="width:auto;margin:0;" />
+              <span>Tôi bận, rất tiếc không thể tham dự</span>
+            </label>
+          </div>
+
+          <select id="r-guests">
+            <option value="1">1 khách</option>
+            <option value="2">2 khách</option>
+            <option value="3">3 khách</option>
+            <option value="4">4 khách</option>
+          </select>
+
+          <textarea id="r-note" rows="3" placeholder="Lời chúc gửi đến Bảo Ngọc & Quỳnh Nhi..."></textarea>
+          <button type="submit" class="btn-submit">Gửi xác nhận</button>
+          <div id="rsvp-msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-thankyou">
+      <div>
+        <div class="script-title" style="font-size:66px;">Thank You</div>
+        <div class="meta-caps">Hẹn gặp lại tại Sảnh Camellia • 18.01.2027</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="this.classList.remove('active')">
+    <img id="lb-img" src="" alt="Phóng to ảnh" />
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = '';
+    const AUTO_SCROLL_PX_PER_SEC = 26;
+
+    const bgMusic = document.getElementById('bg-music');
+    let heartCount = 1;
+    let autoScrollEnabled = false;
+    let autoScrollRaf = null;
+    let lastFrameTime = 0;
+
+    function updateMusicBtn() {
+      const btn = document.getElementById('music-fab');
+      if (!bgMusic.paused) {
+        btn.classList.add('active');
+        btn.textContent = '❚❚ Nhạc';
+      } else {
+        btn.classList.remove('active');
+        btn.textContent = '♪ Nhạc';
+      }
+    }
+
+    function playMusic() {
+      bgMusic.play().then(updateMusicBtn).catch(() => updateMusicBtn());
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) playMusic();
+      else {
+        bgMusic.pause();
+        updateMusicBtn();
+      }
+    }
+
+    function autoScrollStep(now) {
+      if (!autoScrollEnabled) return;
+      if (!lastFrameTime) lastFrameTime = now;
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < maxScroll - 2) {
+        window.scrollBy(0, AUTO_SCROLL_PX_PER_SEC * dt);
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      } else {
+        stopAutoScroll();
+      }
+    }
+
+    function startAutoScroll() {
+      const btn = document.getElementById('auto-scroll-btn');
+      autoScrollEnabled = true;
+      lastFrameTime = 0;
+      btn.classList.add('active');
+      btn.textContent = '❚❚ Cuộn';
+      cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    }
+
+    function stopAutoScroll() {
+      const btn = document.getElementById('auto-scroll-btn');
+      autoScrollEnabled = false;
+      cancelAnimationFrame(autoScrollRaf);
+      btn.classList.remove('active');
+      btn.textContent = '▶ Cuộn';
+    }
+
+    function toggleAutoScroll() {
+      if (autoScrollEnabled) stopAutoScroll();
+      else startAutoScroll();
+    }
+
+    ['wheel', 'touchstart'].forEach(ev => {
+      window.addEventListener(ev, () => {
+        if (autoScrollEnabled) stopAutoScroll();
+      }, { passive: true });
+    });
+
+    function openCard() {
+      document.getElementById('envelope-overlay').classList.add('opened');
+      playMusic();
+      startAutoScroll();
+    }
+
+    function sendHeart() {
+      heartCount += 1;
+      document.getElementById('heart-count').textContent = String(heartCount);
+    }
+
+    // Countdown 18/01/2027 11:30 (+07:00)
+    const target = new Date('2027-01-18T11:30:00+07:00').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Lịch tháng 1/2027
+    (function buildCal() {
+      const grid = document.getElementById('cal-grid');
+      ['T2','T3','T4','T5','T6','T7','CN'].forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-dow';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+      for (let i = 0; i < 4; i++) grid.appendChild(document.createElement('div'));
+      for (let day = 1; day <= 31; day++) {
+        const el = document.createElement('div');
+        el.className = 'cal-day';
+        if (day === 11) el.classList.add('lunar');
+        if (day === 18) el.classList.add('wedding');
+        el.textContent = day;
+        grid.appendChild(el);
+      }
+    })();
+
+    function zoomImg(src) {
+      stopAutoScroll();
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    async function handleRSVP(e) {
+      e.preventDefault();
+      const attend = document.querySelector('input[name="attend"]:checked').value;
+      const payload = {
+        name: document.getElementById('r-name').value.trim(),
+        phone: document.getElementById('r-phone').value.trim(),
+        attend,
+        guests: document.getElementById('r-guests').value,
+        note: document.getElementById('r-note').value.trim(),
+        time: new Date().toISOString()
+      };
+      const list = JSON.parse(localStorage.getItem('wedding_rsvp_2027') || '[]');
+      list.push(payload);
+      localStorage.setItem('wedding_rsvp_2027', JSON.stringify(list));
+
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {}
+      }
+      document.getElementById('rsvp-msg').textContent = `Cảm ơn ${payload.name}, đã ghi nhận xác nhận.`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
