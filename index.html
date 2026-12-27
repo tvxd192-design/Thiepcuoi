@@ -224,6 +224,42 @@
       filter: drop-shadow(0 6px 12px rgba(34, 39, 20, 0.14));
     }
 
+    /* ===== CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ ===== */
+    .couple-arch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      min-height: 360px;
+      margin: 12px auto 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 58px 54px 36px;
+    }
+
+    .couple-arch-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 8px 16px rgba(34, 39, 20, 0.14));
+    }
+
+    .couple-arch-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .couple-arch-content .couple-big {
+      font-size: 40px;
+      line-height: 1.08;
+    }
+
     /* ===== HOA TRANG TRÍ BÊN TRONG THIỆP ===== */
     .section-cream,
     .timeline-wrap {
@@ -236,33 +272,26 @@
       height: auto;
       object-fit: contain;
       pointer-events: none;
-      z-index: 1;
+      z-index: 5; /* Nổi lên trên khung trắng */
       filter: drop-shadow(0 6px 14px rgba(34, 39, 20, 0.13));
-      opacity: 0.94;
+      opacity: 0.96;
     }
 
-    /* 1. Hoa góc trên phải khu vực báo tin */
-    .inner-floral-top-right {
-      top: 230px;
-      right: -26px;
-      width: 155px;
-    }
-
-    /* 2. Hoa góc dưới trái khung địa điểm tiệc */
+    /* Hoa góc dưới trái khung địa điểm tiệc */
     .inner-floral-venue-left {
       bottom: -20px;
       left: -24px;
       width: 150px;
     }
 
-    /* 3. Hoa góc dưới phải phần Lịch trình */
+    /* Hoa góc dưới phải phần Lịch trình */
     .inner-floral-timeline {
       bottom: -14px;
       right: -22px;
       width: 160px;
     }
 
-    /* Đảm bảo chữ và khung nằm nổi lên trên hoa */
+    /* Đảm bảo chữ và khung nằm gọn ở lớp 2 */
     .invite-box,
     .venue-card,
     .timeline-list {
@@ -755,13 +784,13 @@
       <div class="env-back-flap"></div>
       <div class="env-photo-insert"></div>
 
-      <img src="hoa-tren-phai.png" alt="Hoa góc trên phải" class="floral-top-right" loading="eager" fetchpriority="high" decoding="async" />
+      <img src="hoa-tren-phai.png" alt="Hoa góc trên phải" class="floral-top-right" loading="eager" fetchpriority="high" decoding="sync" />
 
       <div class="env-body">
         <div class="wax-seal-3d" title="Chạm để mở thiệp"></div>
       </div>
 
-      <img src="hoa-duoi-trai.png" alt="Hoa góc dưới trái" class="floral-bottom-left" loading="eager" fetchpriority="high" decoding="async" />
+      <img src="hoa-duoi-trai.png" alt="Hoa góc dưới trái" class="floral-bottom-left" loading="eager" fetchpriority="high" decoding="sync" />
 
       <div class="scallop-nameplate">
         <div class="names">Quỳnh Nhi</div>
@@ -825,18 +854,22 @@
       </div>
 
       <div class="invite-box">
-        <!-- Hoa góc trên phải phần báo tin -->
-        <img src="hoa-tren-phai.png" alt="" class="inner-floral inner-floral-top-right reveal from-right" loading="lazy" />
-
         <div class="announcement-heading reveal">
           TRÂN TRỌNG BÁO TIN LỄ TÂN HÔN<br/>
           CỦA CON CHÚNG TÔI
         </div>
-        <div class="meta-caps reveal" style="color:var(--muted);">Quý Nam</div>
-        <div class="couple-big reveal delay-1">Đặng Bảo Ngọc</div>
-        <div class="reveal delay-1" style="font-style:italic;color:var(--muted);">and</div>
-        <div class="couple-big reveal delay-2">Phan Thị Quỳnh Nhi</div>
-        <div class="meta-caps reveal delay-2" style="color:var(--muted);margin-top:4px;">Quý Nữ</div>
+
+        <!-- KHỐI CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ -->
+        <div class="couple-arch-wrap reveal zoom-in">
+          <img src="cong-hoa.png" alt="Cổng hoa cưới" class="couple-arch-bg" loading="lazy" />
+          <div class="couple-arch-content">
+            <div class="meta-caps reveal" style="color:var(--muted); font-size: 10px;">Quý Nam</div>
+            <div class="couple-big reveal delay-1">Đặng Bảo Ngọc</div>
+            <div class="reveal delay-1" style="font-style:italic;color:var(--muted); margin: 2px 0;">and</div>
+            <div class="couple-big reveal delay-2">Phan Thị Quỳnh Nhi</div>
+            <div class="meta-caps reveal delay-2" style="color:var(--muted); margin-top:4px; font-size: 10px;">Quý Nữ</div>
+          </div>
+        </div>
 
         <div class="venue-card reveal zoom-in">
           <!-- Hoa góc dưới trái thẻ địa điểm -->
