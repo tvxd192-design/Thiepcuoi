@@ -224,18 +224,18 @@
       filter: drop-shadow(0 6px 12px rgba(34, 39, 20, 0.14));
     }
 
-    /* ===== CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ ===== */
+    /* ===== 1. CỔNG HOA ÔM TÊN CÔ DÂU - CHÚ RỂ (ĐÃ CĂN CHỈNH KHÔNG CHE CHỮ) ===== */
     .couple-arch-wrap {
       position: relative;
       width: 100%;
-      max-width: 390px;
-      min-height: 360px;
-      margin: 12px auto 18px;
+      max-width: 440px;
+      min-height: 410px;
+      margin: 8px auto 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 58px 54px 36px;
+      padding: 78px 68px 42px;
     }
 
     .couple-arch-bg {
@@ -244,6 +244,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      transform: scale(1.08);
       pointer-events: none;
       z-index: 1;
       filter: drop-shadow(0 8px 16px rgba(34, 39, 20, 0.14));
@@ -253,11 +254,12 @@
       position: relative;
       z-index: 2;
       text-align: center;
+      max-width: 210px;
     }
 
     .couple-arch-content .couple-big {
-      font-size: 40px;
-      line-height: 1.08;
+      font-size: 32px;
+      line-height: 1.15;
     }
 
     /* ===== HOA TRANG TRÍ BÊN TRONG THIỆP ===== */
@@ -272,16 +274,18 @@
       height: auto;
       object-fit: contain;
       pointer-events: none;
-      z-index: 5; /* Nổi lên trên khung trắng */
+      z-index: 5;
       filter: drop-shadow(0 6px 14px rgba(34, 39, 20, 0.13));
       opacity: 0.96;
     }
 
-    /* Hoa góc dưới trái khung địa điểm tiệc */
+    /* 2. Hoa góc dưới trái thẻ địa điểm (đã thu nhỏ & đưa ra sau chữ) */
     .inner-floral-venue-left {
-      bottom: -20px;
-      left: -24px;
-      width: 150px;
+      width: 105px;
+      bottom: -24px;
+      left: -26px;
+      z-index: 1;
+      opacity: 0.92;
     }
 
     /* Hoa góc dưới phải phần Lịch trình */
@@ -291,12 +295,16 @@
       width: 160px;
     }
 
-    /* Đảm bảo chữ và khung nằm gọn ở lớp 2 */
+    /* Đảm bảo chữ và nút Google Maps luôn nổi lên trên hoa */
     .invite-box,
     .venue-card,
     .timeline-list {
       position: relative;
       z-index: 2;
+    }
+    .venue-card > *:not(.inner-floral) {
+      position: relative;
+      z-index: 3;
     }
 
     .corner-monogram {
@@ -864,9 +872,9 @@
           <img src="cong-hoa.png" alt="Cổng hoa cưới" class="couple-arch-bg" loading="lazy" />
           <div class="couple-arch-content">
             <div class="meta-caps reveal" style="color:var(--muted); font-size: 10px;">Quý Nam</div>
-            <div class="couple-big reveal delay-1">Đặng Bảo Ngọc</div>
-            <div class="reveal delay-1" style="font-style:italic;color:var(--muted); margin: 2px 0;">and</div>
-            <div class="couple-big reveal delay-2">Phan Thị Quỳnh Nhi</div>
+            <div class="couple-big reveal delay-1">Đặng<br/>Bảo Ngọc</div>
+            <div class="reveal delay-1" style="font-style:italic;color:var(--muted); margin: 4px 0;">and</div>
+            <div class="couple-big reveal delay-2">Phan Thị<br/>Quỳnh Nhi</div>
             <div class="meta-caps reveal delay-2" style="color:var(--muted); margin-top:4px; font-size: 10px;">Quý Nữ</div>
           </div>
         </div>
