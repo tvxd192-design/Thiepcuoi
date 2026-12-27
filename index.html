@@ -7,79 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  #yt-player-wrap {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-      left: -9999px;
-      top: -9999px;
-    }
-
-  </style>
-  
-    .timeline-wrap {
-      padding: 36px 20px;
-      background: var(--cream);
-      border-top: 1px solid var(--line);
-    }
-    .timeline-list {
-      position: relative;
-      max-width: 360px;
-      margin: 22px auto 0;
-      padding-left: 26px;
-    }
-    .timeline-list::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 6px;
-      bottom: 6px;
-      width: 1.5px;
-      background: var(--line);
-    }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 22px;
-    }
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-    .timeline-dot {
-      position: absolute;
-      left: -25px;
-      top: 5px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--olive);
-      border: 2.5px solid var(--cream);
-      box-shadow: 0 0 0 1.5px var(--gold);
-    }
-    .timeline-time {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--olive);
-      margin-bottom: 2px;
-    }
-    .timeline-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-    .timeline-desc {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.35;
-      margin-top: 2px;
-    }
   <style>
     :root {
       --olive: #4f5734;
@@ -332,7 +259,7 @@
       width: min(444px, 94vw);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 6px;
       pointer-events: none;
     }
@@ -609,54 +536,66 @@
       display: block;
     }
 
-    .rsvp-wrap { padding: 34px 20px; background: var(--cream); }
-    .rsvp-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-    }
-    .radio-group { display: grid; gap: 10px; margin: 12px 0 14px; }
-    .radio-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
+    .timeline-wrap {
+      padding: 36px 20px;
       background: var(--cream);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      margin-bottom: 10px;
+      border-top: 1px solid var(--line);
     }
-    .btn-submit {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 999px;
+    .timeline-list {
+      position: relative;
+      max-width: 360px;
+      margin: 22px auto 0;
+      padding-left: 26px;
+    }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 1.5px;
+      background: var(--line);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -25px;
+      top: 5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
       background: var(--olive);
-      color: #fff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
+      border: 2.5px solid var(--cream);
+      box-shadow: 0 0 0 1.5px var(--gold);
     }
-    #rsvp-msg {
-      margin-top: 10px;
-      text-align: center;
+    .timeline-time {
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       color: var(--olive);
+      margin-bottom: 2px;
+    }
+    .timeline-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .timeline-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
     }
 
     .footer-thankyou {
@@ -896,12 +835,6 @@
         <div class="meta-caps">Hẹn gặp lại tại Sảnh Camellia • 18.01.2027</div>
       </div>
     </footer>
-    <footer class="footer-thankyou">
-      <div>
-        <div class="script-title" style="font-size:66px;">Thank You</div>
-        <div class="meta-caps">Hẹn gặp lại tại Sảnh Camellia • 18.01.2027</div>
-      </div>
-    </footer>
   </div>
 
   <div id="lightbox" onclick="this.classList.remove('active')">
@@ -1012,7 +945,6 @@
           activeAudioMode = 'local';
           currentLocalAudio = fileObj.src;
           updateMusicBtn();
-          // showToast(`Đang phát ${fileObj.src}`);
           return;
         }
       }
@@ -1169,35 +1101,6 @@
       stopAutoScroll();
       document.getElementById('lb-img').src = src;
       document.getElementById('lightbox').classList.add('active');
-    }
-
-    async function handleRSVP(e) {
-      e.preventDefault();
-      const attend = document.querySelector('input[name="attend"]:checked').value;
-      const payload = {
-        name: document.getElementById('r-name').value.trim(),
-        phone: document.getElementById('r-phone').value.trim(),
-        attend,
-        guests: document.getElementById('r-guests').value,
-        note: document.getElementById('r-note').value.trim(),
-        time: new Date().toISOString()
-      };
-      const list = JSON.parse(localStorage.getItem('wedding_rsvp_2027') || '[]');
-      list.push(payload);
-      localStorage.setItem('wedding_rsvp_2027', JSON.stringify(list));
-
-      if (GOOGLE_SCRIPT_URL) {
-        try {
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {}
-      }
-      document.getElementById('rsvp-msg').textContent = `Cảm ơn ${payload.name}, đã ghi nhận xác nhận.`;
-      e.target.reset();
     }
   </script>
 </body>
