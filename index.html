@@ -61,6 +61,13 @@
       overflow-x: hidden;
     }
 
+    /* Khi tự động cuộn bằng GPU transform: khóa cuộn native tạm thời để không xung đột */
+    body.gpu-scrolling {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
     .phone-frame {
       width: 100%;
       max-width: 480px;
@@ -70,7 +77,12 @@
       box-shadow: 0 24px 80px rgba(24, 28, 15, 0.25);
       position: relative;
       overflow-x: hidden;
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+
+    body.gpu-scrolling .phone-frame {
+      will-change: transform;
     }
 
     /* ===== ENVELOPE OVERLAY ===== */
@@ -808,7 +820,7 @@
     </div>
   </div>
 
-  <div class="phone-frame">
+  <div class="phone-frame" id="phone-frame">
     <header class="hero-top">
       <div class="hero-top-content">
         <div class="meta-caps reveal">Trân trọng báo tin lễ tân hôn</div>
@@ -951,15 +963,19 @@
   </div>
 
   <script>
-    const AUTO_SCROLL_PX_PER_SEC = 60;
+    // Tốc độ cuộn GPU transform: chậm rãi nhưng cực mượt trên cả 60Hz và 120Hz
+    const AUTO_SCROLL_PX_PER_SEC = 54;
     const bgMusic = document.getElementById('bg-music');
+    const phoneFrame = document.getElementById('phone-frame');
 
     let heartCount = 1;
     let autoScrollEnabled = false;
     let autoScrollRaf = null;
-    let scrollAccumulator = 0;
+    let gpuScrollY = 0;
     let lastFrameTime = 0;
     let cardOpened = false;
+
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
 
     function updateMusicBtn() {
       const btn = document.getElementById('music-fab');
@@ -1015,13 +1031,22 @@
     });
 
     function getScrollMax() {
-      const frame = document.querySelector('.phone-frame');
-      const totalH = Math.max(
-        document.documentElement.scrollHeight,
-        document.body.scrollHeight,
-        frame ? frame.offsetHeight : 0
-      );
+      const totalH = phoneFrame ? phoneFrame.offsetHeight : document.documentElement.scrollHeight;
       return Math.max(totalH - window.innerHeight, 0);
+    }
+
+    // Kiểm tra phần tử hiện ra khi dùng GPU transform (chờ cuộn lên ~22% màn hình)
+    function checkRevealsOnGpuScroll() {
+      if (!cardOpened) return;
+      const triggerLine = window.innerHeight * 0.78; // Tương đương rootMargin: -22%
+      for (let i = 0; i < revealEls.length; i++) {
+        const el = revealEls[i];
+        if (el.classList.contains('is-visible')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerLine && rect.bottom >= 0) {
+          el.classList.add('is-visible');
+        }
+      }
     }
 
     function autoScrollStep(now) {
@@ -1031,20 +1056,28 @@
       lastFrameTime = now;
 
       const maxScroll = getScrollMax();
-      if (scrollAccumulator < maxScroll - 1) {
-        scrollAccumulator += AUTO_SCROLL_PX_PER_SEC * dt;
-        document.documentElement.scrollTop = scrollAccumulator;
-        document.body.scrollTop = scrollAccumulator;
+      if (gpuScrollY < maxScroll - 0.5) {
+        gpuScrollY += AUTO_SCROLL_PX_PER_SEC * dt;
+        // GPU nội suy số thập phân sub-pixel -> siêu mượt trên cả 60Hz và 120Hz
+        phoneFrame.style.transform = `translate3d(0, ${-gpuScrollY}px, 0)`;
+        checkRevealsOnGpuScroll();
         autoScrollRaf = requestAnimationFrame(autoScrollStep);
       } else {
+        gpuScrollY = maxScroll;
+        phoneFrame.style.transform = `translate3d(0, ${-gpuScrollY}px, 0)`;
+        checkRevealsOnGpuScroll();
         stopAutoScroll();
       }
     }
 
     function startAutoScroll() {
       const btn = document.getElementById('auto-scroll-btn');
+      gpuScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      window.scrollTo(0, 0);
+      document.body.classList.add('gpu-scrolling');
+      phoneFrame.style.transform = `translate3d(0, ${-gpuScrollY}px, 0)`;
+
       autoScrollEnabled = true;
-      scrollAccumulator = window.scrollY || document.documentElement.scrollTop || 0;
       lastFrameTime = 0;
       btn.classList.add('active');
       btn.textContent = '❚❚ Cuộn';
@@ -1053,9 +1086,17 @@
     }
 
     function stopAutoScroll() {
+      if (!autoScrollEnabled && !document.body.classList.contains('gpu-scrolling')) return;
       const btn = document.getElementById('auto-scroll-btn');
       autoScrollEnabled = false;
       cancelAnimationFrame(autoScrollRaf);
+
+      // Đồng bộ mượt mà từ GPU transform về lại vị trí cuộn thật của trình duyệt
+      const targetY = Math.round(gpuScrollY);
+      phoneFrame.style.transform = 'translate3d(0, 0, 0)';
+      document.body.classList.remove('gpu-scrolling');
+      window.scrollTo(0, targetY);
+
       btn.classList.remove('active');
       btn.textContent = '▶ Cuộn';
     }
@@ -1078,7 +1119,8 @@
       document.getElementById('envelope-overlay').classList.add('opened');
       document.querySelector('.floating-bottom-bar').classList.add('show');
       window.scrollTo(0, 0);
-      scrollAccumulator = 0;
+      gpuScrollY = 0;
+      phoneFrame.style.transform = 'translate3d(0, 0, 0)';
       playMusicImmediate();
 
       setTimeout(() => {
@@ -1133,8 +1175,7 @@
       document.getElementById('lightbox').classList.add('active');
     }
 
-    // Chờ cuộn lên hẳn trong màn hình (~22% từ dưới lên) rồi mới chạy hiệu ứng
-    const revealEls = document.querySelectorAll('.reveal');
+    // Dành cho lúc người dùng tự cuộn tay (khi đã tắt auto-scroll)
     const revealObserver = new IntersectionObserver((entries, observer) => {
       if (!cardOpened) return;
       entries.forEach((entry) => {
