@@ -759,6 +759,26 @@
     .delay-1 { transition-delay: 0.12s; }
     .delay-2 { transition-delay: 0.24s; }
     .delay-3 { transition-delay: 0.36s; }
+
+    /* ===== TỐI ƯU HIỂN THỊ TRÊN MÁY TÍNH (DESKTOP) ===== */
+    @media (min-width: 768px) {
+      .phone-frame {
+        max-width: 820px;
+      }
+      .corner-monogram {
+        right: max(20px, calc(50% - 390px));
+      }
+      .floating-bottom-bar {
+        width: min(760px, 94vw);
+      }
+      .hero-top {
+        height: 600px;
+      }
+      .album-2col {
+        gap: 14px;
+        padding: 32px 24px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -818,8 +838,8 @@
     </header>
 
     <section class="band-olive">
-      <div class="meta-caps reveal" style="text-align:center;margin-bottom:14px;">Đếm ngược ngày chung vui</div>
-      <div class="cd-row reveal delay-1">
+      <div class="meta-caps" style="text-align:center;margin-bottom:14px;">Đếm ngược ngày chung vui</div>
+      <div class="cd-row">
         <div class="cd-cell"><div class="cd-val" id="cd-d">00</div><div class="cd-lbl">Ngày</div></div>
         <div class="cd-cell"><div class="cd-val" id="cd-h">00</div><div class="cd-lbl">Giờ</div></div>
         <div class="cd-cell"><div class="cd-val" id="cd-m">00</div><div class="cd-lbl">Phút</div></div>
@@ -1099,14 +1119,20 @@
 
     const target = new Date('2027-01-18T11:30:00+07:00').getTime();
     function tick() {
-      const diff = Math.max(0, target - Date.now());
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
       document.getElementById('cd-d').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
       document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
       document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
       document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+      if (diff > 0) {
+        const delay = 1000 - (now % 1000) + 10;
+        setTimeout(tick, delay);
+      }
     }
     tick();
-    setInterval(tick, 1000);
 
     (function buildCal() {
       const grid = document.getElementById('cal-grid');
@@ -1133,7 +1159,7 @@
       document.getElementById('lightbox').classList.add('active');
     }
 
-    // Chờ cuộn lên hẳn trong màn hình (~22% từ dưới lên) rồi mới chạy hiệu ứng
+    // Chờ cuộn lên hẳn trong màn hình (~8% từ dưới lên) rồi mới chạy hiệu ứng
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       if (!cardOpened) return;
@@ -1144,8 +1170,8 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -22% 0px',
-      threshold: 0.12
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.05
     });
 
     revealEls.forEach((el) => revealObserver.observe(el));
