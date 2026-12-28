@@ -89,7 +89,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       overflow: hidden;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
       transform: translateZ(0);
     }
     #envelope-overlay.opened {
@@ -124,7 +124,7 @@
       border: 4px solid #ffffff;
       border-bottom: none;
       z-index: 2;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .envelope-stage:hover .env-photo-insert {
       transform: translateX(-50%) translateY(-10px);
@@ -730,35 +730,36 @@
     #lightbox.active { display: flex; }
     #lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 10px; }
 
-    /* ===== HIỆU ỨNG CHUYỂN CẢNH KHI CUỘN (TỐI ƯU GPU MƯỢT HƠN) ===== */
+    /* ===== HIỆU ỨNG CHUYỂN CẢNH NHANH & ĐỒNG BỘ GIỮA PC VÀ ĐIỆN THOẠI ===== */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
       backface-visibility: hidden;
     }
-    .reveal.from-left { transform: translate3d(-24px, 0, 0); }
-    .reveal.from-right { transform: translate3d(24px, 0, 0); }
-    .reveal.zoom-in { transform: scale3d(0.95, 0.95, 1); }
+    .reveal.from-left { transform: translate3d(-20px, 0, 0); }
+    .reveal.from-right { transform: translate3d(20px, 0, 0); }
+    .reveal.zoom-in { transform: scale3d(0.96, 0.96, 1); }
 
     .reveal.is-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
     }
 
-    /* Chữ mở đầu chạy chậm & so le rõ hơn */
+    /* Chữ mở đầu đồng bộ nhanh và mượt */
     .hero-top .reveal {
-      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero-top .delay-1 { transition-delay: 0.3s; }
-    .hero-top .delay-2 { transition-delay: 0.6s; }
-    .hero-top .delay-3 { transition-delay: 0.95s; }
+    .hero-top .delay-1 { transition-delay: 0.15s; }
+    .hero-top .delay-2 { transition-delay: 0.3s; }
+    .hero-top .delay-3 { transition-delay: 0.45s; }
 
-    .delay-1 { transition-delay: 0.12s; }
-    .delay-2 { transition-delay: 0.24s; }
-    .delay-3 { transition-delay: 0.36s; }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
 
     /* ===== TỐI ƯU HIỂN THỊ TRÊN MÁY TÍNH (DESKTOP) ===== */
     @media (min-width: 768px) {
@@ -1105,11 +1106,11 @@
         document.querySelectorAll('.hero-top .reveal').forEach((el) => {
           el.classList.add('is-visible');
         });
-      }, 500);
+      }, 300);
 
       setTimeout(() => {
         if (!autoScrollEnabled) startAutoScroll();
-      }, 3400);
+      }, 2800);
     }
 
     function sendHeart() {
@@ -1159,7 +1160,7 @@
       document.getElementById('lightbox').classList.add('active');
     }
 
-    // Chờ cuộn lên hẳn trong màn hình (~8% từ dưới lên) rồi mới chạy hiệu ứng
+    // Kích hoạt ngay khi vừa ló mép vào màn hình (đồng bộ giữa PC và điện thoại)
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       if (!cardOpened) return;
@@ -1170,8 +1171,8 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -8% 0px',
-      threshold: 0.05
+      rootMargin: '0px',
+      threshold: 0.01
     });
 
     revealEls.forEach((el) => revealObserver.observe(el));
