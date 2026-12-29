@@ -47,7 +47,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html {
-      scroll-behavior: auto;
+      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
     }
     body {
@@ -361,10 +361,10 @@
       color: var(--olive-dark);
     }
 
-    /* ===== FLOATING BAR ===== */
+    /* ===== FLOATING BAR & SCROLL GUIDE ===== */
     .floating-bottom-bar {
       position: fixed;
-      bottom: 12px;
+      bottom: 14px;
       padding-bottom: env(safe-area-inset-bottom);
       left: 50%;
       transform: translateX(-50%) translateZ(0);
@@ -373,7 +373,7 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
       pointer-events: none;
     }
     .floating-bottom-bar.show {
@@ -382,7 +382,7 @@
     .floating-bottom-bar > * { pointer-events: auto; }
     .pill-btn {
       height: 38px;
-      padding: 0 12px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.28);
       background: rgba(58, 65, 36, 0.92);
@@ -402,35 +402,30 @@
       color: #242914;
       font-weight: 600;
     }
-    .heart-fab {
+
+    .scroll-guide-arrow {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: none;
-      background: #f35369;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(58, 65, 36, 0.92);
       color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(243, 83, 105, 0.4);
-      position: relative;
-      flex-shrink: 0;
-    }
-    .heart-badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: #fff;
-      color: #f35369;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0 4px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      animation: bounceDown 1.7s ease-in-out infinite;
+    }
+    .scroll-guide-arrow.hidden {
+      opacity: 0;
+      pointer-events: none;
+      animation: none;
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
     }
 
     /* ===== MAIN SECTIONS ===== */
@@ -747,7 +742,6 @@
       transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
     }
 
-    /* Chữ mở đầu chạy chậm & so le rõ hơn */
     .hero-top .reveal {
       transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -763,7 +757,6 @@
 </head>
 <body>
 
-  <!-- Gắn sẵn src MP3 để trình duyệt tải nhạc ngay lập tức khi mở link -->
   <audio id="bg-music"
          src="Every%20Day%20I%20Love%20You%20-%20Boyzone%20(Piano%20Cover%20by%20Riyandi%20Kusuma).mp3"
          loop
@@ -797,14 +790,13 @@
   </div>
 
   <div class="floating-bottom-bar">
-    <div style="display:flex;align-items:center;gap:6px;">
-      <button class="pill-btn" id="auto-scroll-btn" onclick="toggleAutoScroll()" title="Bật/Tắt tự động cuộn">▶ Cuộn</button>
-      <button class="pill-btn" id="music-fab" onclick="toggleMusic()" title="Bật/Tắt nhạc nền">♪ Nhạc</button>
-      <button class="heart-fab" onclick="sendHeart()" title="Bắn tim">
-        ♥
-        <span class="heart-badge" id="heart-count">1</span>
-      </button>
-    </div>
+    <button class="pill-btn" id="music-fab" onclick="toggleMusic()" title="Bật/Tắt nhạc nền">♪ Nhạc</button>
+    <button class="scroll-guide-arrow" id="scroll-guide-btn" onclick="scrollDownGuide()" aria-label="Cuộn xuống" title="Cuộn xuống">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14"></path>
+        <path d="m19 12-7 7-7-7"></path>
+      </svg>
+    </button>
   </div>
 
   <div class="phone-frame" id="phone-frame">
@@ -950,16 +942,8 @@
   </div>
 
   <script>
-    // Cơ chế cuộn bằng requestAnimationFrame + behavior: 'instant'
-    // Ổn định trên Cốc Cốc, Zalo, Chrome, Safari
-    const AUTO_SCROLL_PX_PER_SEC = 55;
     const bgMusic = document.getElementById('bg-music');
-
-    let heartCount = 1;
-    let autoScrollEnabled = false;
-    let autoScrollRaf = null;
-    let scrollAccumulator = 0;
-    let lastFrameTime = 0;
+    const scrollGuideBtn = document.getElementById('scroll-guide-btn');
     let cardOpened = false;
 
     function updateMusicBtn() {
@@ -996,12 +980,10 @@
       else playMusicImmediate();
     }
 
-    // Tự động thử phát nhạc ngay khi mở link
     document.addEventListener('DOMContentLoaded', () => {
       playMusicImmediate();
     });
 
-    // Bắt mọi thao tác chạm/click đầu tiên để mở khóa nhạc trên iOS/Android/Zalo/Messenger
     function onFirstUserInteraction() {
       if (bgMusic.paused) {
         playMusicImmediate();
@@ -1016,69 +998,34 @@
       document.addEventListener(ev, onFirstUserInteraction, { capture: true, passive: true });
     });
 
-    function autoScrollStep(now) {
-      if (!autoScrollEnabled) return;
-      if (!lastFrameTime) lastFrameTime = now;
-      const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
-      lastFrameTime = now;
-
+    function updateScrollGuideVisibility() {
+      if (!scrollGuideBtn) return;
       const maxScroll = Math.max(
         document.documentElement.scrollHeight - window.innerHeight,
         document.body.scrollHeight - window.innerHeight,
         0
       );
-
-      if (scrollAccumulator < maxScroll - 1) {
-        scrollAccumulator += AUTO_SCROLL_PX_PER_SEC * dt;
-        window.scrollTo({ top: scrollAccumulator, behavior: 'instant' });
-        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      if (currentScroll >= maxScroll - 80) {
+        scrollGuideBtn.classList.add('hidden');
       } else {
-        stopAutoScroll();
+        scrollGuideBtn.classList.remove('hidden');
       }
     }
 
-    function startAutoScroll() {
-      const btn = document.getElementById('auto-scroll-btn');
-      autoScrollEnabled = true;
-      scrollAccumulator = window.scrollY || document.documentElement.scrollTop || 0;
-      lastFrameTime = 0;
-      if (btn) {
-        btn.classList.add('active');
-        btn.textContent = '❚❚ Cuộn';
-      }
-      cancelAnimationFrame(autoScrollRaf);
-      autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    function scrollDownGuide() {
+      const step = Math.round(window.innerHeight * 0.82);
+      window.scrollBy({ top: step, behavior: 'smooth' });
     }
 
-    function stopAutoScroll() {
-      const btn = document.getElementById('auto-scroll-btn');
-      autoScrollEnabled = false;
-      cancelAnimationFrame(autoScrollRaf);
-      if (btn) {
-        btn.classList.remove('active');
-        btn.textContent = '▶ Cuộn';
-      }
-    }
-
-    function toggleAutoScroll() {
-      if (autoScrollEnabled) stopAutoScroll();
-      else startAutoScroll();
-    }
-
-    let openedAt = 0;
-    ['wheel', 'touchmove'].forEach(ev => {
-      window.addEventListener(ev, () => {
-        if (autoScrollEnabled && Date.now() - openedAt > 1200) stopAutoScroll();
-      }, { passive: true });
-    });
+    window.addEventListener('scroll', updateScrollGuideVisibility, { passive: true });
 
     function openCard() {
-      openedAt = Date.now();
       cardOpened = true;
       document.getElementById('envelope-overlay').classList.add('opened');
       document.querySelector('.floating-bottom-bar').classList.add('show');
       window.scrollTo({ top: 0, behavior: 'instant' });
-      scrollAccumulator = 0;
+      updateScrollGuideVisibility();
       playMusicImmediate();
 
       setTimeout(() => {
@@ -1086,15 +1033,6 @@
           el.classList.add('is-visible');
         });
       }, 500);
-
-      setTimeout(() => {
-        if (!autoScrollEnabled) startAutoScroll();
-      }, 3400);
-    }
-
-    function sendHeart() {
-      heartCount += 1;
-      document.getElementById('heart-count').textContent = String(heartCount);
     }
 
     const target = new Date('2027-01-18T11:30:00+07:00').getTime();
@@ -1128,12 +1066,10 @@
     })();
 
     function zoomImg(src) {
-      stopAutoScroll();
       document.getElementById('lb-img').src = src;
       document.getElementById('lightbox').classList.add('active');
     }
 
-    // Chờ cuộn lên hẳn trong màn hình (~22% từ dưới lên) rồi mới chạy hiệu ứng
     const revealEls = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       if (!cardOpened) return;
