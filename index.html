@@ -90,7 +90,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       overflow: hidden;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.05s ease;
       transform: translateZ(0);
     }
     #envelope-overlay.opened {
@@ -135,7 +135,7 @@
       border: 4px solid #ffffff;
       border-bottom: none;
       z-index: 2;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .envelope-stage:hover .env-photo-insert {
       transform: translateX(-50%) translateY(-14px);
@@ -180,11 +180,11 @@
       inset: 0;
       background: linear-gradient(115deg, transparent 35%, rgba(255, 246, 214, 0.16) 50%, transparent 65%);
       transform: translateX(-120%);
-      animation: envShimmer 4.8s ease-in-out infinite;
+      animation: envShimmer 9.5s ease-in-out infinite;
       pointer-events: none;
     }
     @keyframes envShimmer {
-      0%, 68% { transform: translateX(-120%); }
+      0%, 72% { transform: translateX(-120%); }
       100% { transform: translateX(130%); }
     }
 
@@ -206,7 +206,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: sealPulse 2.8s ease-in-out infinite;
+      animation: sealPulse 5.2s ease-in-out infinite;
     }
     .wax-seal-3d::after {
       content: "";
@@ -216,8 +216,8 @@
       border: 1.5px dashed rgba(94, 69, 22, 0.42);
     }
     @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(201, 171, 99, 0.38); }
-      50% { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36), 0 0 0 10px rgba(201, 171, 99, 0); }
+      0%, 100% { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(201, 171, 99, 0.34); }
+      50% { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36), 0 0 0 12px rgba(201, 171, 99, 0); }
     }
 
     .scallop-nameplate {
@@ -266,21 +266,21 @@
       top: 24px;
       right: -24px;
       width: 190px;
-      animation: swayRight 5.5s ease-in-out infinite;
+      animation: swayRight 10s ease-in-out infinite;
     }
     .floral-bottom-left {
       bottom: 0;
       left: -26px;
       width: 195px;
-      animation: swayLeft 6.2s ease-in-out infinite;
+      animation: swayLeft 11.2s ease-in-out infinite;
     }
     @keyframes swayRight {
       0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(2.2deg) translateY(-4px); }
+      50% { transform: rotate(2deg) translateY(-3px); }
     }
     @keyframes swayLeft {
       0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(-2.2deg) translateY(-4px); }
+      50% { transform: rotate(-2deg) translateY(-3px); }
     }
 
     /* ===== HOA DẢI PHÂN CÁCH PHÍA TRÊN CHỮ OUR LOVE ===== */
@@ -361,17 +361,6 @@
       width: 160px;
     }
 
-    .invite-box,
-    .venue-card,
-    .timeline-list {
-      position: relative;
-      z-index: 2;
-    }
-    .venue-card > *:not(.inner-floral) {
-      position: relative;
-      z-index: 3;
-    }
-
     .corner-monogram {
       position: fixed;
       top: max(16px, env(safe-area-inset-top));
@@ -403,10 +392,10 @@
       border-radius: 999px;
       border: 1px solid rgba(79, 87, 52, 0.25);
       background: rgba(255, 255, 255, 0.65);
-      animation: ctaFade 2.2s ease-in-out infinite;
+      animation: ctaFade 4.2s ease-in-out infinite;
     }
     @keyframes ctaFade {
-      0%, 100% { opacity: 0.75; transform: translateY(0); }
+      0%, 100% { opacity: 0.78; transform: translateY(0); }
       50% { opacity: 1; transform: translateY(-2px); }
     }
 
@@ -426,9 +415,7 @@
       gap: 10px;
       pointer-events: none;
     }
-    .floating-bottom-bar.show {
-      display: flex;
-    }
+    .floating-bottom-bar.show { display: flex; }
     .floating-bottom-bar > * { pointer-events: auto; }
     .pill-btn {
       height: 40px;
@@ -448,7 +435,7 @@
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0,0,0,0.26);
       white-space: nowrap;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease;
     }
     .pill-btn:hover { transform: translateY(-2px); }
     .pill-btn.active {
@@ -476,7 +463,7 @@
       gap: 8px;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(24, 28, 15, 0.34);
-      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease, border-color 0.45s ease;
       white-space: nowrap;
     }
     .scroll-guide-pill:hover {
@@ -484,15 +471,8 @@
       background: var(--olive-dark);
       border-color: var(--gold);
     }
-    .scroll-guide-pill:active {
-      transform: scale(0.97);
-    }
-    .scroll-guide-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.15;
-    }
+    .scroll-guide-pill:active { transform: scale(0.97); }
+    .scroll-guide-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
     .scroll-guide-sub {
       font-size: 9px;
       font-weight: 400;
@@ -521,8 +501,8 @@
       place-items: center;
     }
     .scroll-ring-inner svg {
-      transition: transform 0.35s ease;
-      animation: arrowFloat 1.5s ease-in-out infinite;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: arrowFloat 2.6s ease-in-out infinite;
     }
     .scroll-guide-pill.is-top .scroll-ring-inner svg {
       animation: none;
@@ -536,26 +516,26 @@
     /* ===== MAIN SECTIONS ===== */
     .hero-top {
       position: relative;
-      height: 540px;
+      height: 560px;
       background: var(--olive-dark);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 28px 22px 34px;
-      color: #fff;
+      padding: 28px 22px 42px;
+      color: #fbf9f2;
       overflow: hidden;
     }
     .hero-top-bg {
       position: absolute;
       inset: 0;
-      background: url('TSON5797.jpg') center 25%/cover no-repeat;
-      transform: scale(1.02);
-      animation: heroKenBurns 18s ease-in-out infinite alternate;
+      background: url('TSON5797.jpg') center 68%/cover no-repeat;
+      transform: scale(1.01);
+      animation: heroKenBurns 36s ease-in-out infinite alternate;
       z-index: 0;
     }
     @keyframes heroKenBurns {
-      0% { transform: scale(1.02) translate3d(0, 0, 0); }
-      100% { transform: scale(1.07) translate3d(0, -8px, 0); }
+      0% { transform: scale(1.01) translate3d(0, 0, 0); }
+      100% { transform: scale(1.04) translate3d(0, -4px, 0); }
     }
     .hero-top::after {
       content: "";
@@ -563,29 +543,75 @@
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(circle at 50% 56%, rgba(22, 26, 14, 0.42) 0%, rgba(22, 26, 14, 0.08) 65%),
-        linear-gradient(to bottom, rgba(24, 29, 16, 0.08) 0%, rgba(24, 29, 16, 0.48) 52%, rgba(24, 29, 16, 0.84) 100%);
+        radial-gradient(ellipse at 50% 45%, transparent 44%, rgba(28, 33, 18, 0.38) 100%),
+        linear-gradient(to bottom, rgba(32, 37, 21, 0.24) 0%, rgba(32, 37, 21, 0.08) 38%, rgba(24, 29, 16, 0.56) 74%, rgba(20, 24, 13, 0.88) 100%);
     }
     .hero-floral-accent {
       position: absolute;
-      top: -18px;
-      right: -28px;
-      width: 155px;
       height: auto;
       object-fit: contain;
       z-index: 2;
-      opacity: 0.42;
       pointer-events: none;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
-      animation: swayRight 7s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.2));
+    }
+    .hero-floral-right {
+      top: -16px;
+      right: -26px;
+      width: 170px;
+      opacity: 0.55;
+      animation: swayRight 12.5s ease-in-out infinite;
+    }
+    .hero-floral-left {
+      top: -12px;
+      left: -30px;
+      width: 155px;
+      opacity: 0.38;
+      transform: scaleX(-1);
+      animation: swayLeft 13.8s ease-in-out infinite;
     }
     .hero-top-content {
       position: relative;
       z-index: 3;
       text-align: center;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 18px rgba(15, 18, 9, 0.52);
     }
     .script-title { font-family: 'Alex Brush', cursive; font-size: 54px; line-height: 1.05; }
+    .hero-names {
+      position: relative;
+      display: inline-block;
+      font-size: 52px !important;
+      line-height: 1.02 !important;
+      color: #fffdf7;
+      overflow: hidden;
+    }
+    .hero-names::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48%;
+      left: -65%;
+      background: linear-gradient(105deg, transparent, rgba(255, 246, 214, 0.34), transparent);
+      animation: nameSheen 13.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes nameSheen {
+      0%, 76% { left: -65%; }
+      100% { left: 135%; }
+    }
+    .hero-date-rule {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .hero-date-rule::before,
+    .hero-date-rule::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: rgba(235, 214, 158, 0.72);
+    }
     .meta-caps {
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
@@ -598,7 +624,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       margin-top: 4px;
-      opacity: 0.98;
+      opacity: 0.96;
     }
 
     .band-olive {
@@ -691,12 +717,7 @@
       line-height: 1.35;
     }
 
-    .invite-box {
-      text-align: center;
-      padding-top: 28px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .invite-box { text-align: center; padding-top: 28px; max-width: 760px; margin: 0 auto; }
     .announcement-heading {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 17px;
@@ -715,7 +736,10 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px 20px;
+      position: relative;
+      z-index: 2;
     }
+    .venue-card > *:not(.inner-floral) { position: relative; z-index: 3; }
     .btn-map {
       display: inline-block;
       margin-top: 12px;
@@ -730,16 +754,8 @@
       text-transform: uppercase;
     }
 
-    .our-love-wrap {
-      margin: 38px auto 0;
-      max-width: 920px;
-    }
-    .our-love-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .our-love-wrap { margin: 38px auto 0; max-width: 920px; }
+    .our-love-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
     .our-love-strip img {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -749,11 +765,7 @@
       cursor: pointer;
     }
 
-    .cal-panel {
-      background: var(--olive);
-      color: var(--cream);
-      padding: 40px 22px;
-    }
+    .cal-panel { background: var(--olive); color: var(--cream); padding: 40px 22px; }
     .cal-head { text-align: center; font-size: 26px; margin-bottom: 16px; }
     .cal-grid {
       display: grid;
@@ -788,17 +800,8 @@
     }
 
     /* ===== TIMELINE ===== */
-    .timeline-wrap {
-      padding: 44px 20px;
-      background: var(--cream);
-      border-top: 1px solid var(--line);
-    }
-    .timeline-list {
-      position: relative;
-      max-width: 460px;
-      margin: 26px auto 0;
-      padding-left: 26px;
-    }
+    .timeline-wrap { padding: 44px 20px; background: var(--cream); border-top: 1px solid var(--line); }
+    .timeline-list { position: relative; max-width: 460px; margin: 26px auto 0; padding-left: 26px; z-index: 2; }
     .timeline-list::before {
       content: "";
       position: absolute;
@@ -808,13 +811,8 @@
       width: 1.5px;
       background: var(--line);
     }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 24px;
-    }
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item:last-child { margin-bottom: 0; }
     .timeline-dot {
       position: absolute;
       left: -25px;
@@ -886,12 +884,16 @@
     /* ===== RESPONSIVE DESKTOP (CHROME) ===== */
     @media (min-width: 768px) {
       .hero-top {
-        height: min(72vh, 720px);
-        min-height: 540px;
-        padding: 44px 36px;
+        height: min(74vh, 720px);
+        min-height: 560px;
+        padding: 44px 36px 52px;
       }
-      .hero-floral-accent { width: 220px; opacity: 0.46; }
-      .hero-top .script-title { font-size: 62px !important; }
+      .hero-top-bg { background-position: center 74%; }
+      .hero-floral-right { width: 245px; opacity: 0.62; }
+      .hero-floral-left { width: 215px; opacity: 0.44; }
+      .hero-names { font-size: 68px !important; }
+      .hero-date-rule::before,
+      .hero-date-rule::after { width: 44px; }
       .hero-top .meta-caps { font-size: 12.5px; }
       .hero-top .sub-announcement { font-size: 18px; }
 
@@ -928,7 +930,9 @@
 
     @media (prefers-reduced-motion: reduce) {
       .hero-top-bg,
-      .hero-floral-accent,
+      .hero-floral-right,
+      .hero-floral-left,
+      .hero-names::after,
       .floral-top-right,
       .floral-bottom-left,
       .wax-seal-3d,
@@ -939,17 +943,17 @@
       }
     }
 
-    /* ===== HIỆU ỨNG CHUYỂN CẢNH KHI CUỘN (TỐI ƯU GPU MƯỢT HƠN) ===== */
+    /* ===== HIỆU ỨNG CHUYỂN CẢNH KHI CUỘN (NHỊP CHẬM, ÊM) ===== */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
       backface-visibility: hidden;
     }
-    .reveal.from-left { transform: translate3d(-24px, 0, 0); }
-    .reveal.from-right { transform: translate3d(24px, 0, 0); }
-    .reveal.zoom-in { transform: scale3d(0.95, 0.95, 1); }
+    .reveal.from-left { transform: translate3d(-22px, 0, 0); }
+    .reveal.from-right { transform: translate3d(22px, 0, 0); }
+    .reveal.zoom-in { transform: scale3d(0.96, 0.96, 1); }
 
     .reveal.is-visible {
       opacity: 1;
@@ -957,16 +961,16 @@
     }
 
     .hero-top .reveal {
-      transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 2.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 2.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero-top .delay-1 { transition-delay: 0.3s; }
-    .hero-top .delay-2 { transition-delay: 0.6s; }
-    .hero-top .delay-3 { transition-delay: 0.95s; }
+    .hero-top .delay-1 { transition-delay: 0.55s; }
+    .hero-top .delay-2 { transition-delay: 1.05s; }
+    .hero-top .delay-3 { transition-delay: 1.65s; }
 
-    .delay-1 { transition-delay: 0.12s; }
-    .delay-2 { transition-delay: 0.24s; }
-    .delay-3 { transition-delay: 0.36s; }
+    .delay-1 { transition-delay: 0.22s; }
+    .delay-2 { transition-delay: 0.45s; }
+    .delay-3 { transition-delay: 0.7s; }
   </style>
 </head>
 <body>
@@ -1025,12 +1029,15 @@
   <div class="phone-frame" id="phone-frame">
     <header class="hero-top">
       <div class="hero-top-bg" aria-hidden="true"></div>
-      <img src="hoa-tren-phai.png" alt="" class="hero-floral-accent" loading="eager" decoding="async" />
+      <img src="hoa-tren-phai.png" alt="" class="hero-floral-accent hero-floral-left" loading="eager" decoding="async" />
+      <img src="hoa-tren-phai.png" alt="" class="hero-floral-accent hero-floral-right" loading="eager" decoding="async" />
       <div class="hero-top-content">
         <div class="meta-caps reveal">Trân trọng báo tin lễ tân hôn</div>
         <div class="sub-announcement reveal delay-1">Của con chúng tôi</div>
-        <h1 class="script-title reveal delay-2" style="font-size: 48px; line-height: 1.0;">Bảo Ngọc<br/><span style="font-size: 36px;">&amp;</span><br/>Quỳnh Nhi</h1>
-        <div class="meta-caps reveal delay-3" style="margin-top:6px;">18 . 01 . 2027 • 11 THÁNG 12 BÍNH NGỌ</div>
+        <h1 class="script-title hero-names reveal delay-2">Bảo Ngọc &amp; Quỳnh Nhi</h1>
+        <div class="hero-date-rule reveal delay-3">
+          <span class="meta-caps">18 . 01 . 2027 • 11 Tháng 12 Bính Ngọ</span>
+        </div>
       </div>
     </header>
 
@@ -1251,15 +1258,32 @@
       }
     }
 
+    function smoothScrollTo(targetY, duration = 950) {
+      const startY = window.scrollY || document.documentElement.scrollTop || 0;
+      const delta = targetY - startY;
+      const startTime = performance.now();
+      const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        window.scrollTo({ top: startY + delta * easeInOutCubic(t), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
     function scrollDownGuide() {
       if (scrollGuideBtn && scrollGuideBtn.classList.contains('is-top')) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        smoothScrollTo(0, 1100);
         return;
       }
       const isDesktop = window.innerWidth >= 768;
-      const rawStep = window.innerHeight * (isDesktop ? 0.72 : 0.82);
-      const step = Math.round(isDesktop ? Math.min(680, Math.max(420, rawStep)) : rawStep);
-      window.scrollBy({ top: step, behavior: 'smooth' });
+      const rawStep = window.innerHeight * (isDesktop ? 0.62 : 0.72);
+      const step = Math.round(isDesktop ? Math.min(580, Math.max(360, rawStep)) : rawStep);
+      const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+      const currentY = window.scrollY || document.documentElement.scrollTop || 0;
+      smoothScrollTo(Math.min(maxScroll, currentY + step), isDesktop ? 1050 : 900);
     }
 
     window.addEventListener('scroll', updateScrollGuideState, { passive: true });
@@ -1277,7 +1301,7 @@
         document.querySelectorAll('.hero-top .reveal').forEach((el) => {
           el.classList.add('is-visible');
         });
-      }, 500);
+      }, 900);
     }
 
     const target = new Date('2027-01-18T11:30:00+07:00').getTime();
